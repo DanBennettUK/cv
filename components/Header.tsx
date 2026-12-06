@@ -26,7 +26,7 @@ export default function Header({ config }: HeaderProps) {
 
   return (
     <header className="cv-header">
-      <a className="skip-link no-print" href="#profile">Skip to profile</a>
+      <a className="skip-link no-print" href="#main-content">Skip to content</a>
       <Hero>
         <div className="header-tools">
           <ThemeToggle />

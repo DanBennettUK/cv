@@ -24,13 +24,13 @@ const pageTitle = `${config.name} | ${config.title}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  alternates: { canonical: siteUrl },
   authors: [{ name: config.name, url: siteUrl }],
   creator: config.name,
   title: pageTitle,
   description: metaDescription,
   icons: {
     icon: '/favicon.svg',
+    apple: '/apple-touch-icon.png',
   },
   openGraph: {
     title: pageTitle,
@@ -40,13 +40,15 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/assets/dan.jpg',
+        url: '/og.png',
+        width: 1200,
+        height: 630,
         alt: config.name,
       },
     ],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
   },
 };
 

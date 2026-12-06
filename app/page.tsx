@@ -1,4 +1,5 @@
-import { getConfig, getExperience, metaDescription } from '@/lib/data';
+import type { Metadata } from 'next';
+import { experienceOrder, getConfig, getExperience, metaDescription } from '@/lib/data';
 import Header from '@/components/Header';
 import About from '@/components/About';
 import Experience from '@/components/Experience';
@@ -6,17 +7,9 @@ import Footer from '@/components/Footer';
 import ImpactHighlights from '@/components/ImpactHighlights';
 import AIAndSystems from '@/components/AIAndSystems';
 
-const experienceOrder = [
-  'KRAFTON',
-  'APT Solutions',
-  'PUBG Reddit (r/PUBATTLEGROUNDS)',
-  'PriorsVLE',
-  'EGX & epic.LAN',
-  'Chicken4Charity for SpecialEffect',
-  'HowToMoodle',
-  'NovaFM',
-  'Capita ITS (ex-i2Q Education)',
-];
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 export default function Home() {
   const config = getConfig();

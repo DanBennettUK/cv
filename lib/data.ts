@@ -104,6 +104,18 @@ export const publicRepos: PublicRepo[] = [
   },
 ];
 
+export const experienceOrder = [
+  'KRAFTON',
+  'APT Solutions',
+  'PUBG Reddit (r/PUBATTLEGROUNDS)',
+  'PriorsVLE',
+  'EGX & epic.LAN',
+  'Chicken4Charity for SpecialEffect',
+  'HowToMoodle',
+  'NovaFM',
+  'Capita ITS (ex-i2Q Education)',
+];
+
 export const earlierEmploymentOrder = [
   'APT Solutions',
   'PriorsVLE',

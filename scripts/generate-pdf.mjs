@@ -3,6 +3,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, mkdirSync, copyFileSync 
 import { dirname, join, resolve } from 'node:path';
 import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
+import { resolvePython } from './python.mjs';
 
 const root = process.cwd();
 const distDir = resolve(root, 'dist');
@@ -74,7 +75,7 @@ function run(command, args) {
 }
 
 const port = await getFreePort();
-const server = spawn(process.env.PYTHON_BIN || 'python3', ['-m', 'http.server', String(port), '--bind', '127.0.0.1', '--directory', distDir], {
+const server = spawn(process.env.PYTHON_BIN || resolvePython(), ['-m', 'http.server', String(port), '--bind', '127.0.0.1', '--directory', distDir], {
   stdio: 'ignore',
   windowsHide: true,
 });

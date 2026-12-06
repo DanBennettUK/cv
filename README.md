@@ -82,7 +82,7 @@ The site is the full CV. Three shorter PDFs are printed from the same content, f
 npm run pdf
 ```
 
-This runs a production build, checks the copy, serves the static output locally and prints each `/pdf/` page with Chromium. Set `CHROMIUM_BIN` if Chromium is not installed at a standard path and `PYTHON_BIN` if Python is not available as `python3`. The files land in `public/` and are copied into `dist/`. `Dan-Bennett-CV.pdf` is the same file as the creator PDF, kept so the previous public link still resolves.
+This runs a production build, checks the copy, serves the static output locally and prints each `/pdf/` page with Chromium. Set `CHROMIUM_BIN` if Chromium is not installed at a standard path. Python is found automatically (`python3`, `python`, then `py`, each probed with `--version`); `PYTHON_BIN` overrides that. The files land in `public/` and are copied into `dist/`. `Dan-Bennett-CV.pdf` is the same file as the creator PDF, kept so the previous public link still resolves.
 
 Verify page counts and content after generation:
 

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   aiLine,
@@ -17,6 +18,13 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import Hero from '@/components/ui/hero';
 import Section from '@/components/ui/section';
 import { Timeline, TimelineItem } from '@/components/ui/timeline';
+
+export const metadata: Metadata = {
+  title: `${getConfig().name} | Resume`,
+  description: 'Dan Bennett resume: experience, current work, skills, and AI tooling, with PDF downloads.',
+  alternates: { canonical: '/resume/' },
+  openGraph: { url: '/resume/' },
+};
 
 function RoleLines({ company }: { company: string }) {
   const role = experienceByCompany(company);
@@ -42,7 +50,7 @@ export default function ResumePage() {
   const krafton = experienceByCompany('KRAFTON');
 
   return (
-    <main className="site mx-auto max-w-[50rem] px-4 pb-16 pt-4 md:px-6 md:pt-8">
+    <main id="main-content" className="site mx-auto max-w-[50rem] px-4 pb-16 pt-4 md:px-6 md:pt-8">
       <Hero>
         <div className="header-tools">
           <ThemeToggle />

@@ -4,7 +4,6 @@ on:
   push:
     branches: [master]
   pull_request:
-    branches: [master]
   workflow_dispatch:
 
 permissions:
@@ -55,6 +54,8 @@ jobs:
   # uploads an artifact only. Do not deploy a pull request: that would
   # replace the live site. The deploy-pages preview input is an internal
   # alpha and is not public, so it is not used here.
+  # The pull_request trigger has no branch filter, so stacked pull
+  # requests get the same build and checks.
   deploy:
     if: github.event_name != 'pull_request'
     environment:

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { experienceOrder, getConfig, getExperience, metaDescription } from '@/lib/data';
+import { experienceOrder, experienceByCompany, getConfig, metaDescription } from '@/lib/data';
 import Header from '@/components/Header';
 import About from '@/components/About';
 import Experience from '@/components/Experience';
@@ -13,11 +13,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   const config = getConfig();
-  const listed = getExperience();
-  const experiences = [
-    ...experienceOrder.flatMap((company) => listed.filter((item) => item.company === company)),
-    ...listed.filter((item) => !experienceOrder.includes(item.company)),
-  ];
+  const experiences = experienceOrder.map((company) => experienceByCompany(company));
   const sameAs = [config.website, config.githubUrl, config.linkedinUrl];
 
   const personJsonLd = {

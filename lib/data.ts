@@ -146,8 +146,6 @@ const defaultConfig: SiteConfig = {
     'I came into this work from technical support and from PUBG community roles. That included a 100k+ member Reddit community, tournaments, live broadcasts and player feedback for the game team.',
     `${aiLine} ${aiMethod}`,
   ],
-  experience_title: 'Experience',
-  footer_show_references: false,
 };
 
 export function getConfig(): SiteConfig {

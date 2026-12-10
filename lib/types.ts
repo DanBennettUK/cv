@@ -11,8 +11,6 @@ export interface SiteConfig {
   linkedinUrl: string;
   about_profile_image?: string;
   aboutParagraphs: string[];
-  experience_title?: string;
-  footer_show_references?: boolean;
 }
 
 export interface RoleTitle {

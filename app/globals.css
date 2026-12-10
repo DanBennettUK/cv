@@ -224,8 +224,7 @@ button {
   border-bottom: 1px solid var(--border);
 }
 
-.cv section,
-.cv-footer {
+.cv section {
   margin-top: 3rem;
 }
 
@@ -245,11 +244,6 @@ button {
   font-weight: 600;
 }
 
-.lede {
-  max-width: 68ch;
-  color: var(--text);
-}
-
 .profile-copy p {
   max-width: 68ch;
 }
@@ -259,8 +253,7 @@ button {
   max-width: none;
 }
 
-.contact-list,
-.cv-nav {
+.contact-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -269,8 +262,7 @@ button {
   list-style: none;
 }
 
-.contact-list li,
-.cv-nav li {
+.contact-list li {
   margin: 0;
 }
 
@@ -295,10 +287,6 @@ button {
   align-items: baseline;
   gap: 0.15rem 0.4rem;
   min-width: 0;
-}
-
-.contact-label {
-  font-weight: 700;
 }
 
 .contact-address,
@@ -328,92 +316,6 @@ button {
   border: 0;
 }
 
-.cv:not(.pdf-cv) .contact-list {
-  gap: 0.1rem 0.55rem;
-  align-items: center;
-  margin-top: 0.65rem;
-}
-
-.cv:not(.pdf-cv) .contact-list a {
-  position: relative;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 2.5rem;
-  padding: 0.35rem 0.1rem;
-  border: 0;
-  background: transparent;
-  color: var(--link);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.25;
-  white-space: nowrap;
-}
-
-.cv:not(.pdf-cv) .contact-list a:hover {
-  border-color: transparent;
-  background: transparent;
-  color: var(--link);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.18em;
-}
-
-.cv:not(.pdf-cv) .contact-address {
-  color: inherit;
-  font-size: inherit;
-  font-weight: inherit;
-  line-height: inherit;
-}
-
-.cv:not(.pdf-cv) .contact-text {
-  flex-wrap: nowrap;
-  gap: 0.3rem;
-}
-
-.cv:not(.pdf-cv) .contact-downloads {
-  gap: 0.05rem 0.65rem;
-  margin-top: 0;
-}
-
-.cv:not(.pdf-cv) .contact-downloads a,
-.cv:not(.pdf-cv) .contact-downloads .contact-label {
-  color: var(--text-soft);
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.cv:not(.pdf-cv) .contact-downloads a:hover {
-  color: var(--link);
-}
-
-.cv:not(.pdf-cv) .contact-downloads .contact-mark {
-  width: 0.85rem;
-  height: 0.85rem;
-  color: currentColor;
-}
-
-@media (min-width: 720px) {
-  .cv:not(.pdf-cv) .contact-list:not(.contact-downloads) {
-    flex-wrap: nowrap;
-  }
-}
-
-.contact-mark {
-  width: 0.95rem;
-  height: 0.95rem;
-  flex: none;
-  color: var(--accent);
-}
-
-.pdf-cv .contact-mark {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
-  margin: 0 !important;
-  overflow: hidden !important;
-  position: absolute !important;
-}
-
 .repo-list a {
   overflow-wrap: anywhere;
 }
@@ -429,45 +331,6 @@ button {
 
 .repo-note {
   margin-top: 0.15rem;
-}
-
-.cv-nav {
-  margin-top: 1.15rem;
-  padding-top: 0.15rem;
-}
-
-.cv-nav a {
-  color: var(--text-soft);
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-  border-bottom: 2px solid transparent;
-}
-
-.cv-nav a:hover {
-  color: var(--link);
-  border-bottom-color: var(--link);
-}
-
-.profile {
-  display: grid;
-  grid-template-columns: 6.75rem minmax(0, 1fr);
-  gap: 1rem 1.25rem;
-  align-items: start;
-}
-
-.profile-photo {
-  width: 6.75rem;
-  height: 6.75rem;
-  object-fit: cover;
-  border: 1px solid var(--border);
-}
-
-.profile-caption {
-  margin: 0.4rem 0 0;
-  color: var(--text-soft);
-  font-size: 1rem;
-  line-height: 1.4;
 }
 
 .role {
@@ -490,8 +353,7 @@ button {
 }
 
 .role-dates,
-.role-title,
-.role-meta {
+.role-title {
   margin: 0.3rem 0 0;
 }
 
@@ -542,17 +404,7 @@ button {
   line-height: 1.45;
 }
 
-.role-meta {
-  color: var(--text);
-}
-
-.section-intro {
-  max-width: 68ch;
-  margin-top: 0;
-  color: var(--text-soft);
-}
-
-.cv :where(ul):not(.contact-list):not(.cv-nav):not(.role-titles) {
+.cv :where(ul):not(.contact-list):not(.role-titles) {
   margin: 0.5rem 0 0;
   padding-left: 1.2rem;
   list-style: disc outside;
@@ -567,46 +419,17 @@ button {
   color: var(--accent);
 }
 
-.cv .contact-list,
-.cv .cv-nav {
+.cv .contact-list {
   padding-left: 0;
 }
 
-.cv .contact-list li,
-.cv .cv-nav li {
+.cv .contact-list li {
   margin: 0;
   padding-left: 0;
 }
 
-.impact-item,
-.skill-group {
-  margin-top: 0.85rem;
-  padding: 0.9rem 1rem 1rem;
-  background: var(--panel);
-  border: 1px solid var(--border);
-}
-
-.impact-item h3,
-.skill-group h3 {
-  font-size: 1.125rem;
-}
-
-.skill-group ul {
-  margin-top: 0.25rem;
-}
-
 .page-note {
   margin-top: 1rem;
-}
-
-.cv-footer {
-  padding-top: 0.25rem;
-}
-
-.cv-colophon {
-  margin-top: 1.5rem;
-  color: var(--text-soft);
-  font-size: 1rem;
 }
 
 @media (min-width: 720px) {
@@ -621,15 +444,6 @@ button {
 }
 
 @media (max-width: 560px) {
-  .profile {
-    grid-template-columns: 1fr;
-  }
-
-  .profile-photo {
-    width: 5.5rem;
-    height: 5.5rem;
-  }
-
   .role-top {
     grid-template-columns: 1fr;
   }
@@ -673,13 +487,7 @@ button {
     display: none !important;
   }
 
-  .profile {
-    display: block;
-    width: 100%;
-  }
-
   .profile-copy,
-  .lede,
   .pdf-cv p {
     max-width: none;
     width: 100%;
@@ -721,9 +529,7 @@ button {
     border: 0;
   }
 
-  .role,
-  .impact-item,
-  .skill-group {
+  .role {
     background: #ffffff;
     border-left-width: 0;
   }
@@ -740,12 +546,6 @@ button {
   .cv h3,
   .cv h4 {
     break-after: avoid;
-  }
-
-  .role-cluster,
-  .impact-item,
-  .skill-group {
-    break-inside: avoid;
   }
 
   a {

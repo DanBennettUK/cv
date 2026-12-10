@@ -6,11 +6,11 @@ import {
   SiteConfig,
 } from './types';
 
-export const headline = 'Creator partnerships and Partner Program owner, PUBG West (KRAFTON)';
+export const headline = 'Creator partnerships manager and PUBG West Partner Program owner at KRAFTON';
 
-export const tagline = 'I own the PUBG Partner Program for PUBG West end to end: around 350 creators (around 280 active in a typical month) across EMEA, Türkiye, CIS, North America and Latin America, on PC and console, across Twitch, Kick, YouTube and TikTok. I partner directly with HQ on programme direction and approvals, and I build the tooling the programme runs on.';
+export const tagline = 'I own the PUBG Partner Program for PUBG West: around 350 creators, with around 280 active in a typical month, across EMEA, Türkiye, CIS, North America and Latin America, on PC and console, on Twitch, Kick, YouTube and TikTok. I work directly with HQ on programme direction and approvals, and I build the tooling the programme runs on.';
 
-export const metaDescription = 'Creator partnerships and Partner Program owner, PUBG West (KRAFTON). I own the PUBG Partner Program end to end.';
+export const metaDescription = 'Creator partnerships manager and PUBG West Partner Program owner at KRAFTON. I run the programme from creator selection through campaigns to the tooling behind it.';
 
 export const aiLine = 'I also build the automations behind the programme, including a weekly report cut from about three hours to about five minutes.';
 
@@ -27,7 +27,7 @@ export const usEarlierLine = 'Earlier experience includes service desk work at A
 export const usCommunityLine = 'Community work includes leading a 100k+ member PUBG subreddit, plus EGX, SpecialEffect and NovaFM.';
 
 const kraftonBulletText = {
-  scope: 'Own the programme end to end across EMEA, Türkiye, CIS, North America and Latin America: creator selection, rules and benefits, quarterly activity audits, campaigns and Partner support.',
+  scope: 'Own the programme across EMEA, Türkiye, CIS, North America and Latin America: creator selection, rules and benefits, quarterly activity audits, campaigns and Partner support.',
   commercial: 'Handle Partner contracts and agreements, and scope and negotiate agency work.',
   people: 'Manage external agencies on campaigns alongside hands-on roster work, and supervise an intern building a consolidated team dashboard and reporting tool.',
   campaign: 'Planned and oversaw a 16-creator regional streaming campaign delivered with an external agency, and prepared its social posts and assets: delivered all 64 contracted streams, with viewership and watch hours well above target.',
@@ -36,7 +36,7 @@ const kraftonBulletText = {
   campaignPlans: 'Write paid creator campaign plans and submit them to HQ for approval.',
   migration: 'Build creator mission campaigns on the programme\'s new creator platform.',
   agents: 'Run a set of AI agents that automate campaign operations, reporting and documentation, with a human approval step before anything goes out.',
-  dashboard: 'Rebuilt the Partner data dashboard end to end; it replaced spreadsheet tracking and is now the single source of truth for programme reporting.',
+  dashboard: 'Rebuilt the Partner data dashboard; it replaced spreadsheet tracking and is now the single source of truth for programme reporting.',
   sentiment: 'Produce weekly creator sentiment reporting and monthly programme reporting for HQ leadership.',
   playerReports: 'Built an automated player-report intake and triage system that I designed and operate.',
 } as const;
@@ -54,7 +54,7 @@ const kraftonClusters: { title: string; ids: KraftonBulletId[] }[] = [
 export const impactHighlights: ImpactHighlight[] = [
   {
     title: 'Partner Program',
-    description: 'Around 350 creators (around 280 active in a typical month) across EMEA, Türkiye, CIS, North America and Latin America, on PC and console, owned end to end.',
+    description: 'Around 350 creators, with around 280 active in a typical month, across EMEA, Türkiye, CIS, North America and Latin America, on PC and console.',
   },
   {
     title: 'Campaigns',

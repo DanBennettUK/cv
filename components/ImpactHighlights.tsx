@@ -1,20 +1,15 @@
 import { impactHighlights } from '@/lib/data';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import Section from '@/components/ui/section';
 
 export default function ImpactHighlights() {
   return (
     <Section id="impact" headingId="impact-heading" title="Current work">
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-x-8 gap-y-6 md:grid-cols-3">
         {impactHighlights.map((highlight) => (
-          <Card key={highlight.title}>
-            <CardHeader>
-              <h3 className="font-sans text-xl font-semibold leading-snug">{highlight.title}</h3>
-            </CardHeader>
-            <CardContent>
-              <p className="text-[1.0625rem] leading-relaxed">{highlight.description}</p>
-            </CardContent>
-          </Card>
+          <div key={highlight.title}>
+            <h3 className="text-base font-semibold leading-snug">{highlight.title}</h3>
+            <p className="mt-2 leading-relaxed">{highlight.description}</p>
+          </div>
         ))}
       </div>
     </Section>

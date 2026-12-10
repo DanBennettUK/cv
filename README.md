@@ -39,11 +39,10 @@ npm run build
 │   ├── ContactList.tsx            # Email, site and profile links
 │   ├── PdfDocument.tsx            # Shared layout for the three PDF variants
 │   ├── ThemeToggle.tsx            # Dark mode toggle
-│   └── ui/                        # Card, section, hero and timeline primitives
+│   └── ui/                        # Section primitive
 ├── lib/
 │   ├── data.ts                    # All CV content lives here
 │   ├── types.ts
-│   ├── cn.ts
 │   ├── pdf-variants.ts            # PDF variant registry
 │   └── pdf-variants.json
 ├── public/
@@ -82,8 +81,8 @@ The three PDFs are printed from the same content, so a copy change in `lib/data.
 
 ## Styling
 
-- Colors: semantic tokens in `app/globals.css` (`--background`, `--foreground`, `--card`, `--accent`)
-- Typography: Fraunces for the name and section headings, Source Sans 3 for reading text, both loaded in `app/layout.tsx`. The PDF pages keep Source Sans 3.
+- Colors: semantic tokens in `app/globals.css` (`--background`, `--foreground`, `--accent`)
+- Typography: Source Sans 3 for all text, loaded in `app/layout.tsx`.
 - Dark mode: CSS variables plus localStorage. The saved preference wins, then the system preference (`prefers-color-scheme`). Toggle with the button in the top-right corner. The theme is applied before first paint, so there is no flash of the wrong theme.
 
 ## PDF generation

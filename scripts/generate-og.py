@@ -22,10 +22,10 @@ PHOTO = 460
 TEXT_X = MARGIN + PHOTO + 64
 TEXT_WIDTH = WIDTH - TEXT_X - MARGIN
 
-BACKGROUND = "#f4efe6"
-FOREGROUND = "#1c2430"
-ACCENT = "#1a4f86"
-MUTED = "#5c6570"
+BACKGROUND = "#fafafa"
+FOREGROUND = "#18181b"
+ACCENT = "#2563eb"
+MUTED = "#71717a"
 
 
 def load_copy():
@@ -52,11 +52,11 @@ def font(name, size):
 
 def fitted(draw, text, size, max_width):
     while size > 12:
-        face = font("georgiab.ttf", size)
+        face = font("segoeuib.ttf", size)
         if draw.textlength(text, font=face) <= max_width:
             return face
         size -= 2
-    return font("georgiab.ttf", 12)
+    return font("segoeuib.ttf", 12)
 
 
 def wrap(draw, text, face, max_width):
@@ -116,8 +116,8 @@ def make_touch_icon(name):
     icon = Image.new("RGB", (180, 180), ACCENT)
     draw = ImageDraw.Draw(icon)
     initials = "".join(word[0] for word in name.split()[:2]).upper()
-    face = font("georgiab.ttf", 84)
-    draw.text((90, 90), initials, font=face, fill="#fffdf8", anchor="mm")
+    face = font("segoeuib.ttf", 84)
+    draw.text((90, 90), initials, font=face, fill="#ffffff", anchor="mm")
     icon.save(PUBLIC / "apple-touch-icon.png", optimize=True)
 
 

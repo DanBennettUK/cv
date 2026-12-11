@@ -47,24 +47,19 @@ export default function ContactList({ config, showPdf = false, print = false }: 
   if (print) {
     const list = (items: ContactLink[], className: string, label: string) => (
       <ul className={className} aria-label={label}>
-        {items.map((link) => {
-          const address = link.address && link.address.startsWith('http')
-            ? printAddress(link.address)
-            : link.address;
-          return (
-            <li key={link.label}>
-              <a
-                href={link.href}
-                {...(link.pdf ? { download: true } : {})}
-                {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              >
-                <span className="contact-text">
-                  {address && <span className="contact-address">{address}</span>}
-                </span>
-              </a>
-            </li>
-          );
-        })}
+        {items.map((link) => (
+          <li key={link.label}>
+            <a
+              href={link.href}
+              {...(link.pdf ? { download: true } : {})}
+              {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              <span className="contact-text">
+                {link.address && <span className="contact-address">{link.address}</span>}
+              </span>
+            </a>
+          </li>
+        ))}
       </ul>
     );
 

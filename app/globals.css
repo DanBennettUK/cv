@@ -3,49 +3,41 @@
 @tailwind utilities;
 
 /*
-  Readable web CV.
-  One column, real headings, body-sized dates.
+  Web CV styles and the print stylesheet behind the PDF routes.
   Light by default, with a dark theme that keeps the same hierarchy.
+  The .cv and .pdf-* rules below style the printed CV only.
 */
 
 :root {
-  --page: #f4efe6;
-  --bg: #fffdf8;
-  --panel: #f7f3eb;
-  --text: #1c2430;
-  --text-soft: #3e4c5e;
-  --link: #1a4f86;
-  --accent: #1a4f86;
-  --border: #e2d9cc;
-  --focus: #1a4f86;
-  --background: #f4efe6;
-  --foreground: #1c2430;
-  --card: #fffdf8;
-  --card-foreground: #1c2430;
-  --muted: #f7f3eb;
-  --muted-foreground: #3e4c5e;
-  --ring: #1a4f86;
-  --accent-foreground: #fffdf8;
+  --page: #fafafa;
+  --bg: #ffffff;
+  --panel: #f4f4f5;
+  --text: #18181b;
+  --text-soft: #71717a;
+  --link: #2563eb;
+  --accent: #2563eb;
+  --border: #e4e4e7;
+  --focus: #2563eb;
+  --background: #fafafa;
+  --foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
 }
 
 .dark {
-  --page: #14181e;
-  --bg: #1c222b;
-  --panel: #242b36;
-  --text: #f4f1ea;
-  --text-soft: #c5ced8;
-  --link: #9dc4ef;
-  --accent: #9dc4ef;
-  --border: #3a4452;
-  --focus: #9dc4ef;
-  --background: #14181e;
-  --foreground: #f4f1ea;
-  --card: #1c222b;
-  --card-foreground: #f4f1ea;
-  --muted: #242b36;
-  --muted-foreground: #c5ced8;
-  --ring: #9dc4ef;
-  --accent-foreground: #14181e;
+  --page: #101114;
+  --bg: #17191e;
+  --panel: #1f2228;
+  --text: #e7e7ea;
+  --text-soft: #a1a1aa;
+  --link: #60a5fa;
+  --accent: #60a5fa;
+  --border: #2a2d34;
+  --focus: #60a5fa;
+  --background: #101114;
+  --foreground: #e7e7ea;
+  --muted: #1f2228;
+  --muted-foreground: #a1a1aa;
 }
 
 * {
@@ -66,15 +58,11 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
+  font-family: var(--font-body), 'Source Sans 3', sans-serif;
   font-size: 1.0625rem;
   font-weight: 400;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-}
-
-.site :is(h1, h2) {
-  font-family: var(--font-display), Georgia, serif;
-  font-weight: 500;
 }
 
 .site :is(h1, h2, h3) {
@@ -86,13 +74,13 @@ body {
 }
 
 ::selection {
-  background: #d6e4f5;
-  color: #111111;
+  background: #dbeafe;
+  color: #111827;
 }
 
 .dark ::selection {
-  background: #1d4e89;
-  color: #ffffff;
+  background: #1e4a8a;
+  color: #f9fafb;
 }
 
 a {
@@ -114,7 +102,6 @@ a,
 button {
   touch-action: manipulation;
 }
-
 .skip-link {
   position: absolute;
   left: 1rem;
@@ -130,14 +117,6 @@ button {
 
 .skip-link:focus-visible {
   transform: translateY(0);
-}
-
-.cv {
-  max-width: 46rem;
-  margin: 1.25rem auto 2rem;
-  padding: 1.75rem 1.35rem 2.75rem;
-  background: var(--bg);
-  border: 1px solid var(--border);
 }
 
 .header-tools {
@@ -162,6 +141,14 @@ button {
 .theme-toggle:hover {
   border-color: var(--link);
   color: var(--link);
+}
+
+.cv {
+  max-width: 46rem;
+  margin: 1.25rem auto 2rem;
+  padding: 1.75rem 1.35rem 2.75rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
 }
 
 .cv h1,

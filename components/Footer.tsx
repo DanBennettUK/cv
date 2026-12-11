@@ -7,13 +7,13 @@ interface FooterProps {
 
 export default function Footer({ config }: FooterProps) {
   return (
-    <footer id="contact" aria-labelledby="contact-heading" className="mt-16 scroll-mt-6 border-t border-border pt-10">
+    <footer id="contact" aria-labelledby="contact-heading" className="mt-12 scroll-mt-6 border-t border-border pt-8 md:mt-16">
       <div className="grid gap-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-12">
         <div>
-          <h2 id="contact-heading" className="text-[1.875rem] leading-tight tracking-[-0.03em]">
+          <h2 id="contact-heading" className="text-[1.375rem] font-semibold leading-snug tracking-tight">
             Contact
           </h2>
-          <p className="mt-3 max-w-[68ch] text-[1.0625rem] leading-relaxed">
+          <p className="mt-2 max-w-[68ch] text-muted-foreground">
             {config.location}. {config.workRights}
           </p>
           <p className="mt-6 text-sm text-muted-foreground">

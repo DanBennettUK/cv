@@ -1,0 +1,18 @@
+{
+  // Cloudflare Workers deploy for cv.danbennett.me (Worker cv-danbennett-me).
+  // Build first with `npm run build`, which writes the static export to dist/.
+  // The custom domain cv.danbennett.me is attached to the Worker in Cloudflare.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cv-danbennett-me",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-19",
+  "account_id": "5bd426d03cc6f3ca12c9efc1c5f4ef83",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

@@ -1,11 +1,6 @@
-import { SiteConfig } from '@/lib/types';
-import ContactList from '@/components/ContactList';
-import ThemeToggle from '@/components/ThemeToggle';
-
-interface HeaderProps {
-  config: SiteConfig;
-}
-
+import { ArrowDownToLine, MapPin } from 'lucide-react';
+import type { SiteConfig } from '@/lib/types';
+import ThemeToggle from './ThemeToggle';
 const sections = [
   ['profile', 'Profile'],
   ['experience', 'Experience'],
@@ -13,47 +8,44 @@ const sections = [
   ['ai-systems', 'AI and tools'],
   ['contact', 'Contact'],
 ];
-
-export default function Header({ config }: HeaderProps) {
+export default function Header({ config }: { config: SiteConfig }) {
   return (
     <header>
-      <a className="skip-link no-print" href="#main-content">Skip to content</a>
-      <div className="header-tools">
+      <a className="sr-only focus:not-sr-only" href="#profile">
+        Skip to content
+      </a>
+      <div className="mast">
+        <span className="mark" aria-hidden="true">
+          DB
+        </span>
+        <nav aria-label="CV sections">
+          {sections.map(([id, label]) => (
+            <a key={id} href={'#' + id}>
+              {label}
+            </a>
+          ))}
+        </nav>
         <ThemeToggle />
       </div>
-
-      <div className="mt-2 grid grid-cols-[minmax(0,1fr)_6rem] items-start gap-4 sm:grid-cols-[minmax(0,1fr)_7.5rem] sm:gap-6">
+      <div className="hero">
         <div>
-          <h1 className="text-4xl font-bold leading-[1.1] tracking-tight md:text-[2.5rem]">
-            {config.name}
-          </h1>
-          <p className="mt-2 text-lg font-semibold leading-snug text-accent">{config.title}</p>
-          <p className="mt-2 text-muted-foreground">{config.location}</p>
-          <p className="mt-1 text-muted-foreground">{config.workRights}</p>
+          <h1>{config.name}</h1>
+          <p className="headline">{config.title}</p>
         </div>
-
+        <aside>
+          <p>
+            <MapPin size={17} aria-hidden />
+            {config.location}
+          </p>
+          <p>{config.workRights}</p>
+          <a href={'mailto:' + config.email}>{config.email}</a>
+          <a className="download" href="/Dan-Bennett-CV.pdf" download>
+            <ArrowDownToLine size={18} aria-hidden />
+            Download CV (PDF)
+          </a>
+        </aside>
       </div>
-
-      {config.tagline && (
-        <p className="mt-5 max-w-[68ch] leading-relaxed">{config.tagline}</p>
-      )}
-
-      <ContactList config={config} showPdf />
-
-      <nav aria-label="CV sections" className="no-print mt-5">
-        <ul className="flex flex-wrap gap-x-4 gap-y-1">
-          {sections.map(([id, label]) => (
-            <li key={id}>
-              <a
-                href={`#${id}`}
-                className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground hover:text-accent"
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <p className="lead">{config.tagline}</p>
     </header>
   );
 }

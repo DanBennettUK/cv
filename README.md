@@ -47,7 +47,6 @@ npm run build
 │   └── pdf-variants.json
 ├── public/
 │   ├── CNAME                      # Custom domain for GitHub Pages
-│   ├── assets/dan.jpg
 │   ├── favicon.svg
 │   ├── apple-touch-icon.png
 │   ├── og.png

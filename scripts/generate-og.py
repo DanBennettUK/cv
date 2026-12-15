@@ -18,21 +18,20 @@ FONTS = Path("C:/Windows/Fonts")
 
 WIDTH, HEIGHT = 1200, 630
 MARGIN = 72
-PHOTO = 460
-TEXT_X = MARGIN + PHOTO + 64
+TEXT_X = MARGIN
 TEXT_WIDTH = WIDTH - TEXT_X - MARGIN
 
-BACKGROUND = "#fafafa"
-FOREGROUND = "#18181b"
-ACCENT = "#2563eb"
-MUTED = "#71717a"
+BACKGROUND = "#faf8f3"
+FOREGROUND = "#262322"
+ACCENT = "#983825"
+MUTED = "#625e59"
 
 
 def load_copy():
     data = (ROOT / "lib" / "data.ts").read_text(encoding="utf-8")
 
     def constant(name):
-        match = re.search(rf"export const {name} = '([^']+)'", data)
+        match = re.search(rf"export const {name} =\s*'([^']+)'", data)
         if not match:
             raise SystemExit(f"Could not find '{name}' in lib/data.ts")
         return match.group(1)
@@ -46,7 +45,8 @@ def load_copy():
 def font(name, size):
     path = FONTS / name
     if not path.is_file():
-        raise SystemExit(f"Missing font: {path}")
+        fallback = "DejaVuSerif-Bold.ttf" if name == "segoeuib.ttf" else "DejaVuSans.ttf"
+        return ImageFont.truetype(fallback, size)
     return ImageFont.truetype(str(path), size)
 
 
@@ -73,34 +73,19 @@ def wrap(draw, text, face, max_width):
     return lines
 
 
-def rounded_photo(path, size, radius):
-    photo = Image.open(path).convert("RGB")
-    side = min(photo.size)
-    left = (photo.width - side) // 2
-    top = (photo.height - side) // 2
-    photo = photo.crop((left, top, left + side, top + side)).resize((size, size), Image.Resampling.LANCZOS)
-    mask = Image.new("L", (size, size), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((0, 0, size - 1, size - 1), radius=radius, fill=255)
-    photo.putalpha(mask)
-    return photo
-
-
 def make_card(name, headline, location):
     image = Image.new("RGB", (WIDTH, HEIGHT), BACKGROUND)
     draw = ImageDraw.Draw(image)
 
-    photo = rounded_photo(PUBLIC / "assets" / "dan.jpg", PHOTO, 44)
-    image.paste(photo, (MARGIN, (HEIGHT - PHOTO) // 2), photo)
-
-    name_face = fitted(draw, name, 92, TEXT_WIDTH)
+    name_face = fitted(draw, name, 118, TEXT_WIDTH)
     draw.text((TEXT_X, 118), name, font=name_face, fill=FOREGROUND)
     name_bottom = 118 + name_face.size
 
-    headline_face = font("segoeui.ttf", 30)
+    headline_face = font("segoeui.ttf", 43)
     headline_y = name_bottom + 30
     for line in wrap(draw, headline, headline_face, TEXT_WIDTH):
         draw.text((TEXT_X, headline_y), line, font=headline_face, fill=ACCENT)
-        headline_y += 42
+        headline_y += 56
 
     location_face = font("segoeui.ttf", 26)
     draw.text((TEXT_X, headline_y + 26), location, font=location_face, fill=MUTED)

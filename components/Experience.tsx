@@ -1,92 +1,44 @@
-import { Experience } from '@/lib/types';
-import ReactMarkdown from 'react-markdown';
-import Section from '@/components/ui/section';
-
-interface ExperienceProps {
-  experiences: Experience[];
-}
-
-const roleAnchor: Record<string, string> = {
-  KRAFTON: 'current-role',
-  'APT Solutions': 'earlier-employment',
-  'PUBG Reddit (r/PUBATTLEGROUNDS)': 'community',
-};
-
-export default function ExperienceSection({ experiences }: ExperienceProps) {
-  if (experiences.length === 0) return null;
-
+import { experienceOrder, kraftonContext, titles } from '@/lib/data';
+import Bullets from './Bullets';
+import Section from './ui/section';
+export default function Experience() {
   return (
-    <Section
-      id="experience"
-      headingId="experience-heading"
-      title="Experience"
-      intro="Employment and community work, most recent first."
-    >
-      <div className="divide-y divide-border">
-        {experiences.map((experience) => (
-          <ExperienceItem key={experience.company} experience={experience} />
-        ))}
-      </div>
-    </Section>
-  );
-}
-
-function ExperienceItem({ experience }: { experience: Experience }) {
-  const { company, link, job_title, dates, concurrentWith, description, clusters } = experience;
-  const anchor = roleAnchor[company];
-
-  return (
-    <article id={anchor} className="py-7 first:pt-2 last:pb-0">
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-        <h3 className="text-lg font-semibold leading-snug">
-          {link ? (
-            <a href={link} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
-              {company}
-            </a>
-          ) : (
-            company
-          )}
-        </h3>
-        <p className="text-sm tabular-nums text-muted-foreground sm:text-right">{dates}</p>
-      </div>
-
-      {experience.titles && experience.titles.length > 0 ? (
-        <ul className="mt-1.5 space-y-1">
-          {experience.titles.map((item) => (
-            <li key={item.title} className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-              <span className="font-medium text-accent">{item.title}</span>
-              <span className="text-sm tabular-nums text-muted-foreground">{item.dates}</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="mt-1.5 font-medium text-accent">{job_title}</p>
-      )}
-      {concurrentWith && <p className="mt-1 text-sm text-muted-foreground">Concurrent with {concurrentWith}</p>}
-
-      <div className="max-w-[68ch]">
-        <ReactMarkdown
-          components={{
-            p: ({ children }) => <p className="mt-3 leading-relaxed">{children}</p>,
-            ul: ({ children }) => <ul className="mt-2 list-disc space-y-2 ps-5">{children}</ul>,
-            li: ({ children }) => <li className="leading-relaxed">{children}</li>,
-            strong: ({ children }) => <strong>{children}</strong>,
-          }}
-        >
-          {description}
-        </ReactMarkdown>
-      </div>
-
-      {clusters?.map((cluster) => (
-        <div key={cluster.title} className="mt-5 max-w-[68ch]">
-          <h4 className="text-base font-semibold">{cluster.title}</h4>
-          <ul className="mt-2 list-disc space-y-2 ps-5">
-            {cluster.bullets.map((bullet) => (
-              <li key={bullet} className="leading-relaxed">{bullet}</li>
+    <Section id="experience" headingId="experience-heading" title="Experience">
+      {experienceOrder.map((job) =>
+        job === 'KRAFTON' ? (
+          <article key={job}>
+            <div className="row">
+              <h3>KRAFTON</h3>
+              <span>December 2020 to present</span>
+            </div>
+            <p className="context">{kraftonContext}</p>
+            {titles.map((role) => (
+              <div key={role.title}>
+                <div className="row">
+                  <h4>{role.title}</h4>
+                  <span>{role.dates}</span>
+                </div>
+                {role.clusters.map((group) => (
+                  <div key={group.title}>
+                    {group.title && <h5>{group.title}</h5>}
+                    <Bullets items={group.bullets} />
+                  </div>
+                ))}
+              </div>
             ))}
-          </ul>
-        </div>
-      ))}
-    </article>
+          </article>
+        ) : (
+          <article key={job.company}>
+            <div className="row">
+              <h3>{job.company}</h3>
+              <span>{job.dates}</span>
+            </div>
+            <h4>{job.role}</h4>
+            <p className="context">{job.context}</p>
+            <Bullets items={job.bullets} />
+          </article>
+        ),
+      )}
+    </Section>
   );
 }

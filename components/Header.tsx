@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { SiteConfig } from '@/lib/types';
 import ContactList from '@/components/ContactList';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -9,7 +8,6 @@ interface HeaderProps {
 
 const sections = [
   ['profile', 'Profile'],
-  ['impact', 'Current work'],
   ['experience', 'Experience'],
   ['skills', 'Skills'],
   ['ai-systems', 'AI and tools'],
@@ -17,12 +15,6 @@ const sections = [
 ];
 
 export default function Header({ config }: HeaderProps) {
-  const photo = config.about_profile_image
-    ? (config.about_profile_image.startsWith('/')
-      ? config.about_profile_image
-      : `/${config.about_profile_image}`)
-    : undefined;
-
   return (
     <header>
       <a className="skip-link no-print" href="#main-content">Skip to content</a>
@@ -40,23 +32,11 @@ export default function Header({ config }: HeaderProps) {
           <p className="mt-1 text-muted-foreground">{config.workRights}</p>
         </div>
 
-        {photo && (
-          <div className="no-print sm:justify-self-end">
-            <Image
-              src={photo}
-              alt="Portrait of Dan Bennett"
-              width={400}
-              height={400}
-              className="h-24 w-24 rounded-xl border border-border object-cover sm:h-[7.5rem] sm:w-[7.5rem]"
-            />
-          </div>
-        )}
       </div>
 
       {config.tagline && (
         <p className="mt-5 max-w-[68ch] leading-relaxed">{config.tagline}</p>
       )}
-      <p className="mt-3 max-w-[68ch] leading-relaxed">{config.earlierWork}</p>
 
       <ContactList config={config} showPdf />
 

@@ -65,7 +65,7 @@ export const kraftonBulletText = {
   subzero:
     'I ran Erangel Subzero (December 2025): 91% of sign-ups completed it, with 50,711 watch hours.',
   wins2025:
-    'I also ran PUBG x Balenciaga (December 2025, 85.5% completion) and Update 38.2 (November 2025, 83.1% completion and 41,746 watch hours), and the Ranked Roulette campaign in mid-2025 beat its stream-time KPI.',
+    'I also ran Update 38.2 (November 2025, 83.1% completion and 41,746 watch hours), and the Ranked Roulette campaign in mid-2025 beat its stream-time KPI.',
   commercial:
     'I ran 69 campaigns from July 2024 to August 2026, about 35 a year, and write the paid campaign plans for HQ approval. I handle Partner contracts and scope and negotiate agency work.',
   platform:
@@ -79,7 +79,7 @@ export const kraftonBulletText = {
   intern: 'I supervised an intern who built a consolidated team dashboard and reporting tool.',
 };
 export const emea = [
-  'I organised, designed and ran the March 2023 edition of the **Partner Throwdown**, the EMEA Partner custom-match tournament series: I made the game modes, planned the event and ran it. It was Twitch Rivals-branded, with 12 teams, 52 Partners plus 26 other creators, and 22,761 average and 37,607 peak viewers. I also prepared the game modes for the two 2022 editions.',
+  'I organised, designed and ran the March 2023 edition of the **Partner Throwdown**, the EMEA Partner custom-match tournament series: I made the game modes, planned the event and ran it. It had 12 teams, 52 Partners plus 26 other creators, and 22,761 average and 37,607 peak viewers. I also prepared the game modes for the two 2022 editions.',
   'I produced the live broadcast of the **PUBG Awards** 2022 and 2023, community creator awards: cameras, audio, scenes and live stream operation. The EU 2022 ceremony went out live on Twitch on 13 December 2022, and the 2023 edition used Discord voting for 7 trophies.',
   'I ran the Halloween Battle Royale Partner Challenge (October 2023): 56 sign-ups against a target of 40 (+40%), and 186 hours played against 150.',
   "In October 2023 I merged the Community Team's Halloween stream with a 'Live from Amsterdam' Partner stream and set up the streaming room.",

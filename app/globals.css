@@ -293,3 +293,76 @@ section p + p {
     break-inside: avoid;
   }
 }
+@page {
+  size: A4;
+  margin: 13mm 15mm;
+}
+.pdf {
+  max-width: 180mm;
+  margin: auto;
+  color: #262322;
+  background: white;
+  font:
+    10pt/1.26 Arial,
+    sans-serif;
+}
+.pdf h1 {
+  font: 600 24pt var(--display);
+  letter-spacing: -0.05em;
+}
+.pdf h2 {
+  border-bottom: 1px solid #c6bdb0;
+  color: #883420;
+  font-weight: bold;
+  font-size: 12pt;
+  margin: 7pt 0 3pt;
+}
+.pdf h3 {
+  margin-top: 7pt;
+  font:
+    bold 11pt Arial,
+    sans-serif;
+  letter-spacing: normal;
+}
+.pdf h4 {
+  font:
+    bold 10pt Arial,
+    sans-serif;
+  letter-spacing: normal;
+  margin: 3pt 0;
+}
+.pdf article {
+  margin: 0;
+  padding: 0;
+  border: none;
+  break-inside: avoid;
+}
+.pdf .bullets li {
+  margin-top: 3pt;
+  break-inside: avoid;
+}
+.pdf :is(h2, h3, h4, h3 + p) {
+  break-after: avoid;
+}
+.pdf .contact-list {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9pt;
+}
+.pdf a {
+  color: #883420;
+}
+@media screen {
+  .pdf {
+    padding: 1rem;
+  }
+}
+
+/* The shorter variants have room for more generous leading. */
+.pdf.creator {
+  line-height: 1.36;
+}
+.pdf.ops {
+  font-size: 11pt;
+  line-height: 1.35;
+}

@@ -1,5 +1,6 @@
 {
   "variants": [
+    { "id": "master", "fileName": "Dan-Bennett-CV.pdf", "label": "Full CV PDF", "pages": 2 },
     {
       "id": "creator",
       "fileName": "Dan-Bennett-Creator-Partnerships.pdf",
@@ -7,16 +8,16 @@
       "pages": 2
     },
     {
-      "id": "ai",
-      "fileName": "Dan-Bennett-AI-and-Ops.pdf",
-      "label": "AI and ops PDF",
+      "id": "community",
+      "fileName": "Dan-Bennett-Community.pdf",
+      "label": "Community and live events PDF",
       "pages": 2
     },
     {
-      "id": "us",
-      "fileName": "Dan-Bennett-CV-US.pdf",
-      "label": "US CV PDF",
-      "pages": 1
+      "id": "ops",
+      "fileName": "Dan-Bennett-AI-and-Ops.pdf",
+      "label": "Automation and AI tooling PDF",
+      "pages": 2
     }
   ]
 }

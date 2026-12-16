@@ -1,6 +1,6 @@
 import variantsJson from './pdf-variants.json';
 
-export type PdfVariantId = 'creator' | 'ai' | 'us';
+export type PdfVariantId = 'master' | 'creator' | 'community' | 'ops';
 
 export interface PdfVariant {
   id: PdfVariantId;
@@ -9,7 +9,7 @@ export interface PdfVariant {
   pages: number;
 }
 
-const ids: PdfVariantId[] = ['creator', 'ai', 'us'];
+const ids: PdfVariantId[] = ['master', 'creator', 'community', 'ops'];
 
 export const pdfVariants: PdfVariant[] = variantsJson.variants.map((variant) => {
   if (!ids.includes(variant.id as PdfVariantId)) {

@@ -1,96 +1,22 @@
-import {
-  CapabilityGroup,
-  Experience,
-  ImpactHighlight,
-  PublicRepo,
-  SiteConfig,
-} from './types';
-
-export const headline = 'Creator partnerships manager and PUBG West Partner Program owner at KRAFTON';
-
-export const tagline = 'I own the PUBG Partner Program for PUBG West: around 350 creators, with around 280 active in a typical month, across EMEA, Türkiye, CIS, North America and Latin America, on PC and console, on Twitch, Kick, YouTube and TikTok. I work directly with HQ on programme direction and approvals, and I build the tooling the programme runs on.';
-
-export const metaDescription = 'Creator partnerships manager and PUBG West Partner Program owner at KRAFTON. I run the programme from creator selection through campaigns to the tooling behind it.';
-
-export const aiLine = 'I also build the automations behind the programme, including a weekly report cut from about three hours to about five minutes.';
-
+import type { PublicRepo, SiteConfig } from './types';
+export const headline =
+  'Creator Partnerships and Community Manager, PUBG Partner Program owner at KRAFTON';
+export const tagline =
+  'I own the PUBG Partner Program for PUBG West: about 350 creator Partners across the Americas and EMEA, on PC and console. Most recent headline result: CIS PUBG Rumble Weeks, where 16 paid creators averaged 59,253 viewers against a target of 41,600.';
+export const summary =
+  'Creator and community manager with 6 years at KRAFTON on PUBG: BATTLEGROUNDS, a global free-to-play battle royale, and 8 years running PUBG communities. Earlier career in technical support and hosting from 2008.';
+export const metaDescription = tagline;
 export const aiMethod = 'Everything AI-assisted has a written source and a human check before it ships.';
 
 export const location = 'Amsterdam, Netherlands';
 
 export const workRights = 'Right to work in the UK and the Netherlands. Open to remote.';
 
-export const earlierWork = 'At KRAFTON since December 2020. Earlier work includes APT Solutions, PriorsVLE, HowToMoodle and Capita ITS, plus community roles with PUBG Reddit, EGX, SpecialEffect and NovaFM.';
-
-export const usEarlierLine = 'Earlier experience includes service desk work at APT Solutions, a director role at PriorsVLE, Moodle support, Linux hosting and scripting at HowToMoodle, and junior technical support at Capita ITS.';
-
-export const usCommunityLine = 'Community work includes leading a 100k+ member PUBG subreddit, plus EGX, SpecialEffect and NovaFM.';
-
-const kraftonBulletText = {
-  scope: 'Own the programme across EMEA, Türkiye, CIS, North America and Latin America: creator selection, rules and benefits, quarterly activity audits, campaigns and Partner support.',
-  commercial: 'Handle Partner contracts and agreements, and scope and negotiate agency work.',
-  people: 'Manage external agencies on campaigns alongside hands-on roster work, and supervise an intern building a consolidated team dashboard and reporting tool.',
-  campaign: 'Planned and oversaw a 16-creator regional streaming campaign delivered with an external agency, and prepared its social posts and assets: delivered all 64 contracted streams, with viewership and watch hours well above target.',
-  completion: 'Ran update campaigns on PC and console. On a recent PC streaming campaign, 89 of 93 participating Partners completed.',
-  regions: 'Delivered creator campaigns across multiple regions and languages with HQ, regional, marketing and media teams, agencies and creators.',
-  campaignPlans: 'Write paid creator campaign plans and submit them to HQ for approval.',
-  migration: 'Build creator mission campaigns on the programme\'s new creator platform.',
-  agents: 'Run a set of AI agents that automate campaign operations, reporting and documentation, with a human approval step before anything goes out.',
-  dashboard: 'Rebuilt the Partner data dashboard; it replaced spreadsheet tracking and is now the single source of truth for programme reporting.',
-  sentiment: 'Produce weekly creator sentiment reporting and monthly programme reporting for HQ leadership.',
-  playerReports: 'Built an automated player-report intake and triage system that I designed and operate.',
-} as const;
-
-export type KraftonBulletId = keyof typeof kraftonBulletText;
-
-export const kraftonBullets: Record<KraftonBulletId, string> = kraftonBulletText;
-
-const kraftonClusters: { title: string; ids: KraftonBulletId[] }[] = [
-  { title: 'Partner programme', ids: ['scope', 'commercial', 'people'] },
-  { title: 'Campaigns', ids: ['campaign', 'completion', 'regions', 'campaignPlans', 'migration'] },
-  { title: 'Tooling', ids: ['agents', 'dashboard', 'sentiment', 'playerReports'] },
-];
-
-export const impactHighlights: ImpactHighlight[] = [
-  {
-    title: 'Partner Program',
-    description: 'Around 350 creators, with around 280 active in a typical month, across EMEA, Türkiye, CIS, North America and Latin America, on PC and console.',
-  },
-  {
-    title: 'Campaigns',
-    description: 'Delivered all 64 contracted streams on a 16-creator regional campaign, with viewership and watch hours well above target.',
-  },
-  {
-    title: 'Automation',
-    description: 'Cut a weekly Partner report from about three hours of work to about five minutes of review.',
-  },
-];
-
-export const toolsLine = 'Python, PHP and MySQL, Git, Linux, Tableau and StreamHatchet';
-
-export const capabilityGroups: CapabilityGroup[] = [
-  {
-    title: 'Creator and Partner operations',
-    items: [
-      'Partner programme design (selection, rules, benefits, audits)',
-      'Contracts and agency negotiation',
-      'Twitch, Kick, YouTube and TikTok',
-    ],
-  },
-  {
-    title: 'AI and tools',
-    items: [
-      'Workflow automation and AI tooling',
-      toolsLine,
-    ],
-  },
-];
-
 export const publicRepos: PublicRepo[] = [
   {
     name: 'hermes-todo',
     url: 'https://github.com/DanBennettUK/hermes-todo',
-    description: 'A shared task board for Hermes Desktop and Hermes agents.',
+    description: '',
   },
   {
     name: 'icloud-calendar-mcp',
@@ -104,215 +30,149 @@ export const publicRepos: PublicRepo[] = [
   },
 ];
 
-export const experienceOrder = [
-  'KRAFTON',
-  'APT Solutions',
-  'PUBG Reddit (r/PUBATTLEGROUNDS)',
-  'PriorsVLE',
-  'EGX & epic.LAN',
-  'Chicken4Charity for SpecialEffect',
-  'HowToMoodle',
-  'NovaFM',
-  'Capita ITS (ex-i2Q Education)',
-];
-
-export const earlierEmploymentOrder = [
-  'APT Solutions',
-  'PriorsVLE',
-  'HowToMoodle',
-  'Capita ITS (ex-i2Q Education)',
-];
-
-export const communityOrder = [
-  'PUBG Reddit (r/PUBATTLEGROUNDS)',
-  'EGX & epic.LAN',
-  'Chicken4Charity for SpecialEffect',
-  'NovaFM',
-];
-
 const defaultConfig: SiteConfig = {
   name: 'Dan Bennett',
   title: headline,
   tagline,
   location,
   workRights,
-  earlierWork,
+
   email: 'dan@danbennett.me',
   website: 'https://danbennett.me',
   githubUrl: 'https://github.com/DanBennettUK',
   linkedinUrl: 'https://www.linkedin.com/in/danbennettuk',
-  about_profile_image: 'assets/dan.jpg',
-  aboutParagraphs: [
-    'I came into this work from technical support and from PUBG community roles. That included a 100k+ member Reddit community, tournaments, live broadcasts and player feedback for the game team.',
-    `${aiLine} ${aiMethod}`,
-  ],
+  aboutParagraphs: [summary, aiMethod],
 };
-
-export function getConfig(): SiteConfig {
+export function getConfig() {
   return defaultConfig;
 }
+export const furze =
+  'Furze: my personal to-do app, shared by me and my AI agents, which add and update tasks through a connector.';
+export const kraftonBulletText = {
+  scope:
+    'I own the **PUBG Partner Program** for PUBG West: about 350 Partners, 287 active in December 2026, across the Americas and EMEA (lanes for RU/CIS, Türkiye, Brazil and LATAM), on PC and console, streaming on Twitch, Kick, YouTube and TikTok. I deliver campaigns in English, Russian, Turkish, Portuguese and Spanish, run creator selection, set the rules and audit activity every quarter.',
+  partners:
+    'Day to day, I am the main contact for PUBG West Partners. I talk with them directly in the Partner Discord and one to one, keep in regular contact with the most active Partners, track their sentiment every week, gather feedback through Partner surveys, and feed recurring issues and requests to HQ through the weekly and monthly reports.',
+  rumble:
+    'I ran **CIS PUBG Rumble Weeks** (PC, 24 August to 30 September 2026): 16 paid creators in 4 squads, with an external agency that I selected through a bid and managed. All contracted streams were delivered. Average viewers were 59,253 against a target of 41,600 (+42%), watch hours 153,496 against 82,000 (+87%), and total stream views 1,976,282.',
+  la: 'I travelled to Los Angeles in April 2024 for the Erangel Classic (OG Erangel) update promo trailer shoot, with Shroud on set. Over several days of filming I handled on-site creator management and logistics.',
+  update:
+    'I ran the Update 42.3 PC Streaming Campaign (August 2026): 95.7% of sign-ups completed it against a planned 83.3%. Partners streamed the new modes for 2+ hours, shared a UGC contest link, and posted proof and feedback.',
+  demolition:
+    "I planned and ran **Demolition Nights** (December 2026), a paid Partner activation for PUBG's Demolition mode. I planned eight hosted nights (six PC, two console), booked creators across Türkiye, LATAM and North America, and briefed each host. The series ran 4 sponsored streams over 3 nights (11, 12 and 16 December), with 19h18m of PUBG streamed, 7,547 watch hours across the streams and a peak of 1,865 concurrent viewers.",
+  survey:
+    'I ran the 1H 2025 Partner Survey and turned the results into an action plan: 205 responses, a 45.5% response rate and 81.3% satisfaction.',
+  subzero:
+    'I ran Erangel Subzero (December 2025): 91% of sign-ups completed it, with 50,711 watch hours.',
+  wins2025:
+    'I also ran Update 38.2 (November 2025, 83.1% completion and 41,746 watch hours), and the Ranked Roulette campaign in mid-2025 beat its stream-time KPI.',
+  commercial:
+    'I ran 69 campaigns from July 2024 to August 2026, about 35 a year, and write the paid campaign plans for HQ approval. I handle Partner contracts and scope and negotiate agency work.',
+  platform:
+    "I build creator missions on KRAFTON Creator Network (creators.krafton.com), the programme's new creator platform. The pilot had 3 mission types, including Content Creation and View Count.",
+  reporting:
+    'I write a weekly creator sentiment report, now AI-written with my review, which cut the work from **about 3 hours to about 5 minutes**. I code every Partner Discord message (319 from 56 authors in November 2026) and add direct feedback. In April 2026 I moved the score from a 7-day rolling measure to a calendar-month one, for more reliable reporting. I also write a monthly programme report for HQ leadership.',
+  dashboard:
+    'I rebuilt the Partner dashboard myself. It replaced spreadsheet tracking and is the single source of truth for programme reporting, and a monthly KPI tracker runs off it.',
+  agents:
+    'I run AI agents that triage player reports and draft campaign reports. Nothing goes out without a human approval step.',
+  intern: 'I supervised an intern who built a consolidated team dashboard and reporting tool.',
+};
+export const emea = [
+  'I organised, designed and ran the March 2023 edition of the **Partner Throwdown**, the EMEA Partner custom-match tournament series: I made the game modes, planned the event and ran it. It had 12 teams, 52 Partners plus 26 other creators, and 22,761 average and 37,607 peak viewers. I also prepared the game modes for the two 2022 editions.',
+  'I produced the live broadcast of the **PUBG Awards** 2022 and 2023, community creator awards: cameras, audio, scenes and live stream operation. The EU 2022 ceremony went out live on Twitch on 13 December 2022, and the 2023 edition used Discord voting for 7 trophies.',
+  'I ran the Halloween Battle Royale Partner Challenge (October 2023): 56 sign-ups against a target of 40 (+40%), and 186 hours played against 150.',
+  "In October 2023 I merged the Community Team's Halloween stream with a 'Live from Amsterdam' Partner stream and set up the streaming room.",
+  'I was the day-to-day contact for PUBG streamer Partners across EMEA. I talked with them directly, passed their feedback to the PUBG team and brought back answers, and in 2023 I started weekly EMEA Partner sentiment tracking.',
+];
+export const kraftonContext =
+  'PUBG: BATTLEGROUNDS, a global free-to-play battle royale shooter on PC and console. PUBG West covers the Americas and EMEA, including Türkiye, CIS, Brazil and LATAM.';
+export const roles = [
+  ['Associate Creator Partnerships Manager, PUBG West', '2024 to present (promoted)'],
+  ['Streamer Partnership Coordinator, EMEA', 'Dec 2020 to 2024'],
+];
+export const reddit = {
+  company: 'PUBG Reddit (r/PUBATTLEGROUNDS)',
+  dates: '2018 to December 2020',
+  role: 'Volunteer Community Manager & Community Games Host',
+  context:
+    "A 100k+ member subreddit for PLAYERUNKNOWN'S BATTLEGROUNDS on PC, Xbox One and PlayStation 4.",
+  bullets: [
+    'I joined as a community member, then became a moderator, then led community operations. I moderated the community, resolved conflicts and applied the community standards.',
+    'I gathered evidence for the Community Reporting team and submitted cases to the development team. I later joined that team, providing evidence of rule-breaking, including cheating.',
+    'Over two years I ran Community Custom Games, monthly at first and then weekly, including tournaments, leaderboards, live streams and Twitch casting. Some modes were created with the team and players.',
+    'I built Discord bots in Python to support community operations.',
+  ],
+};
+export const earlier = [
+  {
+    company: 'APT Solutions',
+    dates: 'November 2019 to December 2020',
+    role: 'Service Desk Agent',
+    context: 'Membership software for trade unions, professional bodies, sporting bodies and charities.',
+    bullets: [
+      'I was one of three Service Desk Agents covering UK, Australian and New Zealand customers across three shift patterns, including nights, and wrote customer-facing incident reports.',
+    ],
+  },
+  {
+    company: 'PriorsVLE',
+    dates: '2017 to 2019',
+    role: 'Director & VLE Technical Consultant',
+    context:
+      'A Moodle technical support, hosting and development business that I co-founded, with schools, colleges and businesses.',
+    bullets: [
+      'I managed client relationships and invoicing, and built internal systems on LEAN principles.',
+    ],
+  },
+  {
+    company: 'HowToMoodle',
+    dates: '2012 to 2018',
+    role: 'Support Technician',
+    context: 'Moodle and Totara hosting and support, with 24/7 on-call cover.',
+    bullets: [
+      'I was one of three main contacts for setting up customer Moodle sites, and worked in a team of 4 running migrations and upgrades for clients across the UK and abroad.',
+      'I scripted most of the manual setup work, managed CentOS hosting, and rolled out Windows 10 to all colleagues.',
+    ],
+  },
+  {
+    company: 'Capita ITS (ex-i2Q Education)',
+    dates: '2008 to 2012',
+    role: 'Junior Technical Support',
+    context: 'Moodle support for schools and colleges.',
+    bullets: [
+      'I supported school customers on Moodle, handled annual data rollovers, and wrote Selenium QA scripts and load tests for the OpenHive learning platform.',
+    ],
+  },
+];
+export const education =
+  'Self-taught: web hosting, Python (Discord bots). Totara training, January 2016.';
 
-export function getExperience(): Experience[] {
-  return [
-    {
-      company: 'KRAFTON',
-      link: 'https://www.krafton.com',
-      job_title: 'Associate Creator Partnerships Manager, PUBG West',
-      category: 'current',
-      dates: 'December 2020 to present',
-      titles: [
-        {
-          title: 'Associate Creator Partnerships Manager, PUBG West',
-          dates: 'February 2024 to present',
-        },
-        {
-          title: 'Streamer Partnership Coordinator, EMEA',
-          dates: 'December 2020 to February 2024',
-        },
-      ],
-      description: 'At KRAFTON since December 2020, on creator partnerships for the PUBG Partner Program.',
-      clusters: kraftonClusters.map((cluster) => ({
-        title: cluster.title,
-        bullets: cluster.ids.map((id) => kraftonBullets[id]),
-      })),
-    },
-    {
-      category: 'community',
-      company: 'PUBG Reddit (r/PUBATTLEGROUNDS)',
-      link: 'https://www.reddit.com/r/pubattlegrounds',
-      job_title: 'Volunteer Community Manager & Community Games Host',
-      dates: '2018 to December 2020',
-      summaryLines: [
-        'Led community operations for a 100k+ member PUBG subreddit, from community member to moderator to community lead.',
-        'Ran moderation, player feedback, community events, custom games, tournaments and live streams, and built Discord bots in Python.',
-      ],
-      description: `I joined as a community member, then became a moderator, then led community operations for a 100k+ member subreddit. The community covered PLAYERUNKNOWN'S BATTLEGROUNDS on PC, Xbox One and PlayStation 4.
-
-- Moderated the community, resolving conflicts and applying community standards fairly
-- Turned player feedback into structured discussions with the game team
-- Worked with PUBG Corp staff on community events, giveaways, bug reports and player feedback
-- Gathered evidence for the Community Reporting team and submitted cases to the development team. Later joined that team, providing evidence of rule-breaking, including cheating
-- Ran Community Custom Games, including tournaments, leaderboards, live streams and casting on Twitch. Some modes were created with the team and players
-- Built Discord bots in Python to support community operations`,
-    },
-    {
-      category: 'employment',
-      company: 'APT Solutions',
-      job_title: 'Service Desk Agent',
-      dates: 'November 2019 to December 2020',
-      summaryLines: [
-        'Supported membership software for customers in the UK, Australia and New Zealand.',
-      ],
-      description: `I supported membership software as one of three Service Desk Agents. Customers included small taxi firms and large unions. The software is for not-for-profit membership organisations, including trade unions, professional institutions, sporting bodies and charities.
-
-- Covered UK, Australian and New Zealand customers across three shift patterns, including nights
-- Investigated incidents, identified causes and considered how to prevent recurrence
-- Wrote clear customer-facing incident reports and supported customers across multiple time zones`,
-    },
-    {
-      category: 'employment',
-      company: 'PriorsVLE',
-      link: 'https://priorsvle.com',
-      job_title: 'Director & VLE Technical Consultant',
-      dates: '2017 to 2019',
-      concurrentWith: 'HowToMoodle (2012 to 2018)',
-      summaryLines: [
-        'Co-founded a Moodle technical support, hosting and development business, alongside HowToMoodle.',
-      ],
-      description: `I co-founded a Moodle technical support, hosting and development business. We built plugins, migrated sites and ran upgrades. PriorsVLE is a virtual learning environment (VLE) business. We worked with schools, colleges and businesses, including sites owned by the customer or by third parties.
-
-- Managed client relationships and took requirements through to the work we had agreed
-- Built internal systems for the day-to-day work and used LEAN on those workflows
-- Provided first-line support for client users and coordinated technical follow-up
-- Managed invoicing and payment follow-up
-- Ran social media marketing, sharing Moodle tips, news and service information`,
-    },
-    {
-      category: 'employment',
-      company: 'HowToMoodle',
-      link: 'https://howtomoodle.com',
-      job_title: 'Support Technician',
-      dates: '2012 to 2018',
-      concurrentWith: 'PriorsVLE (2017 to 2019)',
-      summaryLines: [
-        'Supported Moodle and Totara customers and managed Linux hosting, including scripting, upgrades and on-call cover.',
-      ],
-      detailLines: [
-        'Automated manual setup and support tasks with scripts, and supported Moodle and Totara customers through setup, upgrades, migrations and troubleshooting, including hosting on-call cover.',
-        'Managed Linux hosting with Apache, PHP, MySQL and MariaDB, and debugged application issues in PHP and MySQL.',
-      ],
-      description: `I supported Moodle and Totara customers with setup, upgrades, migrations and troubleshooting. I maintained client relationships and kept customers informed during incidents, including 24/7 hosting on-call cover. We agreed the timescales, and the work was done to them.
-
-- Automated manual setup and support tasks with scripts and provided first-line support through Helpspot. Designed and implemented that automation for most of the manual setup work
-- Provided Moodle and Totara administrator and technical server support for customer sites hosted in-house or by third parties
-- Managed internal CentOS hosting (versions 5, 6 and 7) with Apache, PHP, MySQL and MariaDB and DirectAdmin, plus client servers running CentOS, Ubuntu, Gentoo and Windows Server with HTTPD, Apache2 and Nginx
-- Monitored sites and servers with Icinga and Nagios and kept customers informed when issues affected service
-- Debugged Moodle and Totara application issues in PHP and MySQL, raised issues against the Moodle and Totara Tracker and tested plugins with JIRA
-- Managed Git repositories for Moodle and Totara code, custom plugins and themes, and documented technical changes to the hosting platform
-- Rolled out a Windows Server 2012 domain controller and managed company desktops and laptops, including troubleshooting, patching, hardware and software upgrades and asset tracking`,
-    },
-    {
-      category: 'employment',
-      company: 'Capita ITS (ex-i2Q Education)',
-      job_title: 'Junior Technical Support',
-      dates: '2008 to 2012',
-      summaryLines: [
-        'Supported schools and colleges using Moodle, and wrote test plans and automated test scripts.',
-      ],
-      description: `I joined i2Q Education, later Capita ITS. I supported schools and colleges using Moodle, and I handled the annual data rollovers in their customised environment before the new academic year. i2Q Education was part of Synetrix.
-
-- Resolved platform questions and issues during term time
-- Worked with developers on QA for OpenHive, writing test plans and automated test scripts`,
-    },
-    {
-      category: 'community',
-      company: 'EGX & epic.LAN',
-      link: 'https://www.egx.net/egx/2019/watch-and-learn',
-      job_title: 'Watch & Learn PUBG Professional',
-      dates: '17 October to 20 October 2019',
-      summaryLines: [
-        'Taught new players the basics of PUBG.',
-      ],
-      description: `epic.LAN brought me in to teach new players in their Watch & Learn area during EGX 2019. I spent four days running 30-minute sessions, teaching people the basics of PUBG, showing them how to improve, and giving console players a chance to try the PC version. PUBG is PLAYERUNKNOWN'S BATTLEGROUNDS.
-
-- Helped set up and pack down multiple EGX stages managed by epic.LAN
-- Ran my own dedicated Watch & Learn station for all four days
-- Taught complete beginners the basics`,
-    },
-    {
-      category: 'community',
-      company: 'Chicken4Charity for SpecialEffect',
-      link: 'https://www.specialeffect.org.uk',
-      job_title: 'PUBG Observer',
-      dates: '26 July 2019',
-      summaryLines: [
-        'Helped run matches and in-game cameras for the tournament.',
-      ],
-      description: `I volunteered at SpecialEffect's Chicken4Charity 2019 PUBG tournament. It had 20 teams from the UK games industry.
-
-- Helped set up matches and managed in-game observer cameras to capture live action
-- Supported broadcasts on Steam, Twitch and Facebook`,
-    },
-    {
-      category: 'community',
-      company: 'NovaFM',
-      job_title: 'Volunteer Presenter and Producer',
-      dates: '2012 to 2014',
-      summaryLines: [
-        'Hosted and produced weekly shows at Newport community radio.',
-      ],
-      description: `I hosted and produced two weekly shows at Newport's community radio station. One covered new, upcoming and rarely heard artists. The other focused on dance, trance and UK hardcore.
-
-- Wrote and produced hourly Friday and Saturday news bulletins
-- Supported outside broadcasts at local festivals, including Newfest and The Pheztival, in 2012 and 2013`,
-    },
-  ];
-}
-
-export function experienceByCompany(company: string): Experience {
-  const experience = getExperience().find((item) => item.company === company);
-  if (!experience) {
-    throw new Error(`Missing experience entry: ${company}`);
-  }
-  return experience;
-}
+export type KraftonBulletId = keyof typeof kraftonBulletText;
+const kraftonClusters: { title: string; ids: KraftonBulletId[] }[] = [
+  { title: 'Programme', ids: ['scope', 'partners', 'commercial', 'platform'] },
+  { title: 'Campaigns and events', ids: ['rumble', 'demolition', 'update'] },
+  { title: 'Reporting and tooling', ids: ['reporting', 'dashboard', 'agents'] },
+];
+export const titles = [
+  {
+    title: roles[0][0],
+    dates: roles[0][1],
+    clusters: kraftonClusters.map(({ title, ids }) => ({
+      title,
+      bullets: ids.map((id) => kraftonBulletText[id]),
+    })),
+  },
+  { title: roles[1][0], dates: roles[1][1], clusters: [{ title: '', bullets: emea.slice(2) }] },
+];
+export const experienceOrder = ['KRAFTON', reddit, ...earlier] as const;
+export const capabilityGroups = [
+  [
+    'Creator programmes',
+    'Partner selection, quarterly audits, paid campaign planning, agency bids, contracts',
+  ],
+  ['Platforms', 'Twitch, Kick, YouTube, TikTok; PC and console; battle royale'],
+  [
+    'Tools',
+    'Tableau (console data), StreamHatchet (competitor analysis), Python, Git, Linux, PHP, MySQL, AI agents',
+  ],
+];

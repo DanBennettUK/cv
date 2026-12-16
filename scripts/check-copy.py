@@ -1,6 +1,6 @@
 """Fail if CV copy uses wording this site does not publish.
 
-Source files are scanned for wording that must not ship. Percent signs and
+Source files are scanned for wording that must not ship. Unapproved
 Twitter or Instagram mentions are checked on visible copy only: the built
 page text, and the PDF text when scripts/check-pdf.py calls scan_text.
 The pattern list lives in this file, so this file is not part of the scan.
@@ -17,15 +17,17 @@ SCAN_SUFFIXES = {".ts", ".tsx", ".css", ".json"}
 BUILT_PAGES = (
     "dist/index.html",
     "dist/resume/index.html",
+    "dist/pdf/master/index.html",
     "dist/pdf/creator/index.html",
-    "dist/pdf/ai/index.html",
-    "dist/pdf/us/index.html",
+    "dist/pdf/community/index.html",
+    "dist/pdf/ops/index.html",
 )
 
 SOURCE_PATTERNS = (
     ("em dash", re.compile("\u2014|\u2015|&mdash;|&#8212;|&#x2014;", re.I)),
     ("sole owner", re.compile(r"sole\s+owner", re.I)),
     ("KSSM", re.compile(r"KSSM")),
+    ("internal or unfinished", re.compile(r"\[ADD|K-BOT|KRAFTON One|Playground|LLM gateway|Umbreon|Eevee|Hermes(?!-todo)", re.I)),
     ("Streaming Partnership", re.compile(r"Streaming\s+Partnership", re.I)),
     ("budget", re.compile(r"budget", re.I)),
     ("redundancy", re.compile(r"redundan", re.I)),
@@ -35,7 +37,6 @@ SOURCE_PATTERNS = (
 )
 
 VISIBLE_PATTERNS = SOURCE_PATTERNS + (
-    ("percent sign", re.compile(r"%|&#37;|&percnt;", re.I)),
     ("instagram or twitter", re.compile(r"instagram|twitter", re.I)),
 )
 

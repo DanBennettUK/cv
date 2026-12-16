@@ -1,15 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { Source_Sans_3 } from 'next/font/google';
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/fraunces';
 import { getConfig, metaDescription } from '@/lib/data';
 import './globals.css';
 
-const sourceSans = Source_Sans_3({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  display: 'swap',
-  variable: '--font-body',
-});
 
 const siteUrl = 'https://cv.danbennett.me/';
 const config = getConfig();
@@ -49,8 +44,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fafafa' },
-    { media: '(prefers-color-scheme: dark)', color: '#101114' },
+    { media: '(prefers-color-scheme: light)', color: '#faf8f3' },
+    { media: '(prefers-color-scheme: dark)', color: '#201c1c' },
   ],
 };
 
@@ -65,7 +60,7 @@ const darkModeScript = `(function () {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-GB" className={sourceSans.variable} suppressHydrationWarning>
+    <html lang="en-GB" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: darkModeScript }} />
       </head>

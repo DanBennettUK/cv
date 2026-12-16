@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
-import { experienceOrder, experienceByCompany, getConfig, metaDescription } from '@/lib/data';
+import { getConfig, metaDescription } from '@/lib/data';
 import Header from '@/components/Header';
 import About from '@/components/About';
 import Experience from '@/components/Experience';
 import Footer from '@/components/Footer';
-import ImpactHighlights from '@/components/ImpactHighlights';
 import AIAndSystems from '@/components/AIAndSystems';
 
 export const metadata: Metadata = {
@@ -13,7 +12,6 @@ export const metadata: Metadata = {
 
 export default function Home() {
   const config = getConfig();
-  const experiences = experienceOrder.map((company) => experienceByCompany(company));
   const sameAs = [config.website, config.githubUrl, config.linkedinUrl];
 
   const personJsonLd = {
@@ -32,12 +30,11 @@ export default function Home() {
   };
 
   return (
-    <main id="main-content" className="site mx-auto max-w-[50rem] px-4 pb-16 pt-4 md:px-6 md:pt-8">
+    <main id="main-content" className="site">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       <Header config={config} />
       <About config={config} />
-      <ImpactHighlights />
-      <Experience experiences={experiences} />
+      <Experience />
       <AIAndSystems />
       <Footer config={config} />
     </main>

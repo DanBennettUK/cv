@@ -1,193 +1,89 @@
-import type { ReactNode } from 'react';
-import ContactList from '@/components/ContactList';
 import {
-  aiLine,
-  aiMethod,
-  communityOrder,
-  earlierEmploymentOrder,
-  experienceByCompany,
   getConfig,
-  kraftonBullets,
-  publicRepos,
-  toolsLine,
-  usCommunityLine,
-  usEarlierLine,
-  type KraftonBulletId,
+  kraftonContext,
+  kraftonBulletText,
+  roles,
+  emea,
+  earlier,
+  reddit,
+  education,
 } from '@/lib/data';
+import { profiles, brief, opsExtra, extra, contact } from '@/lib/pdf-content';
 import type { PdfVariantId } from '@/lib/pdf-variants';
-
-function PdfShell({ children, className = '' }: { children: ReactNode; className?: string }) {
+import ContactList from './ContactList';
+import Bullets from './Bullets';
+export default function PdfDocument({ id }: { id: PdfVariantId }) {
+  const cv = profiles[id];
   const config = getConfig();
   return (
-    <main className={`cv pdf-cv${className ? ` ${className}` : ''}`}>
-      <header>
-        <h1>{config.name}</h1>
-        <p className="cv-title">{config.title}</p>
-        <p className="cv-place">{config.location}</p>
-        <p>{config.workRights}</p>
-        <ContactList config={config} print />
-      </header>
-      {children}
+    <main className={'pdf ' + id}>
+      <h1>{config.name}</h1>
+      <h4>{cv.title}</h4>
+      <p>{contact}</p>
+      <ContactList config={config} print />
+      <h2>Summary</h2>
+      <p>{cv.summary}</p>
+      <h2>Skills</h2>
+      {cv.skills.map(([name, value]) => (
+        <p key={name}>
+          <strong>{name}: </strong>
+          {value}
+        </p>
+      ))}
+      <h2>Experience</h2>
+      <h3>KRAFTON, Amsterdam | December 2020 to present</h3>
+      <p>
+        <em>{kraftonContext}</em>
+      </p>
+      <h4>{roles[0].join(' | ')}</h4>
+      <Bullets items={cv.order.map((key) => kraftonBulletText[key])} />
+      <h4>{roles[1].join(' | ')}</h4>
+      <Bullets items={cv.emea.map((i) => emea[i])} />
+      <h3>
+        {reddit.company}, Remote, volunteer | {reddit.dates}
+      </h3>
+      <p>
+        <em>{reddit.context}</em>
+      </p>
+      <h4>{reddit.role}</h4>
+      <Bullets items={cv.reddit} />
+      {id === 'creator' || id === 'community' ? (
+        <>
+          <h3>Earlier technical career, 2008 to 2020</h3>
+          <p>{brief}</p>
+          {id === 'community' &&
+            extra.map((job) => (
+              <article key={job.company}>
+                <h3>
+                  {job.company} | {job.dates}
+                </h3>
+                <h4>{job.role}</h4>
+                <Bullets items={job.bullets} />
+              </article>
+            ))}
+        </>
+      ) : (
+        earlier.map((job) => (
+          <article key={job.company}>
+            <h3>
+              {job.company} | {job.dates}
+            </h3>
+            <p>
+              <em>{job.context}</em>
+            </p>
+            <h4>{job.role}</h4>
+            <Bullets
+              items={
+                id === 'ops' && job.company === 'HowToMoodle'
+                  ? [...job.bullets, ...opsExtra.HowToMoodle]
+                  : job.bullets
+              }
+            />
+          </article>
+        ))
+      )}
+      <h2>Education</h2>
+      <p>{education}</p>
     </main>
   );
-}
-
-function ProfileBlock({ paragraphs }: { paragraphs: string[] }) {
-  return (
-    <section aria-labelledby="pdf-profile-heading">
-      <h2 id="pdf-profile-heading">Profile</h2>
-      <div className="profile-copy">
-        {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-      </div>
-    </section>
-  );
-}
-
-function KraftonBlock({ ids, intro = false }: { ids: KraftonBulletId[]; intro?: boolean }) {
-  const role = experienceByCompany('KRAFTON');
-  return (
-    <article className="role">
-      <div className="role-top">
-        <h3>{role.company}</h3>
-        <p className="role-dates">{role.dates}</p>
-      </div>
-      {role.titles && (
-        <ul className="role-titles">
-          {role.titles.map((item) => (
-            <li key={item.title}>
-              <span className="role-title">{item.title}</span>
-              <span className="role-title-dates">{item.dates}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-      {intro && <p>{role.description}</p>}
-      <ul>
-        {ids.map((id) => <li key={id}>{kraftonBullets[id]}</li>)}
-      </ul>
-    </article>
-  );
-}
-
-function SummaryRoles({ companies, detailedCompany }: { companies: string[]; detailedCompany?: string }) {
-  return (
-    <>
-      {companies.map((company) => {
-        const role = experienceByCompany(company);
-        const lines = company === detailedCompany ? (role.detailLines ?? role.summaryLines ?? []) : (role.summaryLines ?? []);
-        return (
-          <article key={company} className="role">
-            <div className="role-top">
-              <h3>{role.company}</h3>
-              <p className="role-dates">{role.dates}</p>
-            </div>
-            <p className="role-title">{role.job_title}</p>
-            <ul>
-              {lines.map((line) => <li key={line}>{line}</li>)}
-            </ul>
-          </article>
-        );
-      })}
-    </>
-  );
-}
-
-function RepoList() {
-  return (
-    <ul className="repo-list">
-      {publicRepos.map((repo) => (
-        <li key={repo.url}>
-          <a href={repo.url}>{repo.name}</a>
-          <span className="repo-url">{repo.url}</span>
-          <span className="repo-note">{repo.description}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function CreatorPdf() {
-  const config = getConfig();
-  return (
-    <PdfShell>
-      <ProfileBlock paragraphs={[config.tagline]} />
-      <section aria-labelledby="pdf-experience-heading">
-        <h2 id="pdf-experience-heading">Experience</h2>
-        <KraftonBlock
-          intro
-          ids={['scope', 'commercial', 'people', 'campaign', 'completion', 'regions', 'campaignPlans', 'migration', 'agents', 'dashboard', 'sentiment']}
-        />
-      </section>
-      <section aria-labelledby="pdf-earlier-heading">
-        <h2 id="pdf-earlier-heading">Earlier experience</h2>
-        <SummaryRoles companies={earlierEmploymentOrder} />
-      </section>
-      <section aria-labelledby="pdf-community-heading">
-        <h2 id="pdf-community-heading">Community and volunteering</h2>
-        <SummaryRoles companies={communityOrder} />
-      </section>
-      <section aria-labelledby="pdf-ai-heading">
-        <h2 id="pdf-ai-heading">AI and tools</h2>
-        <p>{aiLine}</p>
-      </section>
-    </PdfShell>
-  );
-}
-
-function AiPdf() {
-  const config = getConfig();
-  return (
-    <PdfShell className="pdf-ai">
-      <ProfileBlock paragraphs={[config.tagline, aiMethod]} />
-      <section aria-labelledby="pdf-ai-heading">
-        <h2 id="pdf-ai-heading">AI and tools</h2>
-        <ul>
-          {(['agents', 'dashboard', 'sentiment', 'playerReports'] as KraftonBulletId[]).map((id) => (
-            <li key={id}>{kraftonBullets[id]}</li>
-          ))}
-        </ul>
-        <p>{toolsLine}.</p>
-        <RepoList />
-      </section>
-      <section aria-labelledby="pdf-experience-heading">
-        <h2 id="pdf-experience-heading">Experience</h2>
-        <KraftonBlock ids={['scope', 'commercial', 'campaign', 'campaignPlans', 'migration']} />
-      </section>
-      <section aria-labelledby="pdf-earlier-heading">
-        <h2 id="pdf-earlier-heading">Earlier experience</h2>
-        <SummaryRoles companies={earlierEmploymentOrder} detailedCompany="HowToMoodle" />
-      </section>
-      <section aria-labelledby="pdf-community-heading">
-        <h2 id="pdf-community-heading">Community and volunteering</h2>
-        <SummaryRoles companies={communityOrder} />
-      </section>
-    </PdfShell>
-  );
-}
-
-function UsPdf() {
-  const config = getConfig();
-  return (
-    <PdfShell className="pdf-us">
-      <ProfileBlock paragraphs={[config.tagline]} />
-      <section aria-labelledby="pdf-experience-heading">
-        <h2 id="pdf-experience-heading">Experience</h2>
-        <KraftonBlock ids={['scope', 'commercial', 'campaign', 'campaignPlans', 'migration', 'agents', 'dashboard', 'sentiment', 'playerReports']} />
-        <p>{usEarlierLine}</p>
-        <p>{usCommunityLine}</p>
-      </section>
-      <section aria-labelledby="pdf-ai-heading">
-        <h2 id="pdf-ai-heading">AI and tools</h2>
-        <p>{`${aiLine} ${aiMethod}`}</p>
-        <p>{toolsLine}.</p>
-        <RepoList />
-      </section>
-    </PdfShell>
-  );
-}
-
-export default function PdfDocument({ id }: { id: PdfVariantId }) {
-  if (id === 'creator') return <CreatorPdf />;
-  if (id === 'ai') return <AiPdf />;
-  return <UsPdf />;
 }

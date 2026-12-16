@@ -89,7 +89,7 @@ export default function ContactList({ config, showPdf = false, print = false }: 
               <Icon className="size-4 shrink-0" aria-hidden="true" />
               <span>
                 {address ? (
-                  <span className="visually-hidden">{link.label}</span>
+                  <span className="sr-only">{link.label}</span>
                 ) : (
                   <span>{link.label}</span>
                 )}

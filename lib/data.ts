@@ -59,7 +59,7 @@ export const kraftonBulletText = {
   update:
     'I ran the Update 42.3 PC Streaming Campaign (August 2026): 95.7% of sign-ups completed it against a planned 83.3%. Partners streamed the new modes for 2+ hours, shared a UGC contest link, and posted proof and feedback.',
   demolition:
-    "I planned and ran **Demolition Nights** (December 2026), a paid Partner activation for PUBG's Demolition mode. I planned eight hosted nights (six PC, two console), booked creators across Türkiye, LATAM and North America, and briefed each host. The first three nights streamed 12h22m and recorded 3,885 watch hours. The strongest PC night averaged 1,132 viewers and drew 3,847 watch hours.",
+    "I planned and ran **Demolition Nights** (December 2026), a paid Partner activation for PUBG's Demolition mode. I planned eight hosted nights (six PC, two console), booked creators across Türkiye, LATAM and North America, and briefed each host. The series ran 4 sponsored streams over 3 nights (11, 12 and 16 December), with 19h18m of PUBG streamed, 7,547 watch hours across the streams and a peak of 1,865 concurrent viewers.",
   survey:
     'I ran the 1H 2025 Partner Survey and turned the results into an action plan: 205 responses, a 45.5% response rate and 81.3% satisfaction.',
   subzero:

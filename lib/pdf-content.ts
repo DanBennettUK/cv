@@ -89,7 +89,7 @@ export const profiles = {
   community: {
     title: 'Community and Creator Manager (live service games)',
     summary:
-      'Community and creator manager with 8 years running PUBG communities, from a 100k+ member subreddit to a 350-Partner creator programme at KRAFTON. I turn player and creator feedback into weekly and monthly reporting for HQ leadership, and I run live events and broadcasts on PC and console. Headline result: Demolition Nights, a paid Partner activation, where one PC night drew 3,847 watch hours.',
+      'Community and creator manager with 8 years running PUBG communities, from a 100k+ member subreddit to a 350-Partner creator programme at KRAFTON. I turn player and creator feedback into weekly and monthly reporting for HQ leadership, and I run live events and broadcasts on PC and console. Headline result: Demolition Nights, a paid Partner activation, with 7,547 watch hours across the streams and a peak of 1,865 concurrent viewers.',
     skills: [
       [
         'Community',

@@ -6,39 +6,38 @@ import {
   SiteConfig,
 } from './types';
 
-export const headline = 'Creator partnerships manager and PUBG West Partner Program owner at KRAFTON';
+export const headline = 'Creator partnerships and programme operations at KRAFTON';
 
-export const tagline = 'I own the PUBG Partner Program for PUBG West: around 350 creators, with around 280 active in a typical month, across EMEA, Türkiye, CIS, North America and Latin America, on PC and console, on Twitch, Kick, YouTube and TikTok. I work directly with HQ on programme direction and approvals, and I build the tooling the programme runs on.';
+export const tagline = 'I run the PUBG Partner Program for PUBG West across EMEA, Türkiye, CIS and the Americas. I work directly with creators, lead campaigns for PC and console updates and build tools to track participation and feedback.';
 
-export const metaDescription = 'Creator partnerships manager and PUBG West Partner Program owner at KRAFTON. I run the programme from creator selection through campaigns to the tooling behind it.';
+export const metaDescription = 'Dan Bennett leads creator campaigns and programme operations for PUBG West at KRAFTON, combining creator partnerships, audience research and automation.';
 
-export const aiLine = 'I also build the automations behind the programme, including a weekly report cut from about three hours to about five minutes.';
+export const aiLine = 'I automated the first draft of our weekly creator feedback report, freeing up time to investigate recurring concerns.';
 
-export const aiMethod = 'Everything AI-assisted has a written source and a human check before it ships.';
+export const aiMethod = 'I check AI-generated reports against the original feedback before sharing them.';
 
 export const location = 'Amsterdam, Netherlands';
 
 export const workRights = 'Right to work in the UK and the Netherlands. Open to remote.';
 
-export const earlierWork = 'At KRAFTON since December 2020. Earlier work includes APT Solutions, PriorsVLE, HowToMoodle and Capita ITS, plus community roles with PUBG Reddit, EGX, SpecialEffect and NovaFM.';
+export const earlierWork = 'My background spans technical support, running a Moodle consultancy and leading a PUBG community of over 100,000 members.';
 
 export const usEarlierLine = 'Earlier experience includes service desk work at APT Solutions, a director role at PriorsVLE, Moodle support, Linux hosting and scripting at HowToMoodle, and junior technical support at Capita ITS.';
 
 export const usCommunityLine = 'Community work includes leading a 100k+ member PUBG subreddit, plus EGX, SpecialEffect and NovaFM.';
 
 const kraftonBulletText = {
-  scope: 'Own the programme across EMEA, Türkiye, CIS, North America and Latin America: creator selection, rules and benefits, quarterly activity audits, campaigns and Partner support.',
-  commercial: 'Handle Partner contracts and agreements, and scope and negotiate agency work.',
-  people: 'Manage external agencies on campaigns alongside hands-on roster work, and supervise an intern building a consolidated team dashboard and reporting tool.',
-  campaign: 'Planned and oversaw a 16-creator regional streaming campaign delivered with an external agency, and prepared its social posts and assets: delivered all 64 contracted streams, with viewership and watch hours well above target.',
-  completion: 'Ran update campaigns on PC and console. On a recent PC streaming campaign, 89 of 93 participating Partners completed.',
-  regions: 'Delivered creator campaigns across multiple regions and languages with HQ, regional, marketing and media teams, agencies and creators.',
-  campaignPlans: 'Write paid creator campaign plans and submit them to HQ for approval.',
-  migration: 'Build creator mission campaigns on the programme\'s new creator platform.',
-  agents: 'Run a set of AI agents that automate campaign operations, reporting and documentation, with a human approval step before anything goes out.',
-  dashboard: 'Rebuilt the Partner data dashboard; it replaced spreadsheet tracking and is now the single source of truth for programme reporting.',
-  sentiment: 'Produce weekly creator sentiment reporting and monthly programme reporting for HQ leadership.',
-  playerReports: 'Built an automated player-report intake and triage system that I designed and operate.',
+  scope: 'Set programme priorities with headquarters and support creators across Twitch, Kick, YouTube and TikTok.',
+  commercial: 'Negotiate the scope of agency work and manage creator agreements.',
+  people: 'Set priorities and reviewed releases for an analytics app built by an intern I mentored.',
+  campaign: 'Served as the PC campaign contact for creators learning to build custom game modes in PUBG.',
+  feedback: 'Used creator feedback on Rondo Triple Threat to recommend changes to future gameplay challenges.',
+  regions: 'Coordinated multilingual launches with regional teams, agencies and creators.',
+  campaignPlans: 'Plan paid campaigns from the initial brief through to performance review.',
+  missions: 'Create campaign missions for streamers to showcase new game features.',
+  agents: 'Automated campaign reporting and documentation with AI agents and human review.',
+  dashboard: 'Led development of the dashboard I now maintain for tracking creators and campaigns.',
+  sentiment: 'Combine multilingual surveys and participation data to recommend changes to creator support.',
 } as const;
 
 export type KraftonBulletId = keyof typeof kraftonBulletText;
@@ -46,23 +45,23 @@ export type KraftonBulletId = keyof typeof kraftonBulletText;
 export const kraftonBullets: Record<KraftonBulletId, string> = kraftonBulletText;
 
 const kraftonClusters: { title: string; ids: KraftonBulletId[] }[] = [
-  { title: 'Partner programme', ids: ['scope', 'commercial', 'people'] },
-  { title: 'Campaigns', ids: ['campaign', 'completion', 'regions', 'campaignPlans', 'migration'] },
-  { title: 'Tooling', ids: ['agents', 'dashboard', 'sentiment', 'playerReports'] },
+  { title: 'Programme leadership', ids: ['scope', 'commercial', 'people'] },
+  { title: 'Creator campaigns', ids: ['campaign', 'feedback', 'regions'] },
+  { title: 'Research and automation', ids: ['dashboard', 'sentiment', 'agents'] },
 ];
 
 export const impactHighlights: ImpactHighlight[] = [
   {
-    title: 'Partner Program',
-    description: 'Around 350 creators, with around 280 active in a typical month, across EMEA, Türkiye, CIS, North America and Latin America, on PC and console.',
+    title: 'Creator education',
+    description: 'Helped creators take custom PUBG game modes from their first experiments to livestreams and short videos.',
   },
   {
-    title: 'Campaigns',
-    description: 'Delivered all 64 contracted streams on a 16-creator regional campaign, with viewership and watch hours well above target.',
+    title: 'Programme reporting',
+    description: 'Replaced spreadsheet tracking with one dashboard for creator activity and campaign participation.',
   },
   {
-    title: 'Automation',
-    description: 'Cut a weekly Partner report from about three hours of work to about five minutes of review.',
+    title: 'Mentoring',
+    description: 'Guided an intern through the launch of an analytics app and an automated reporting assistant.',
   },
 ];
 
@@ -72,7 +71,7 @@ export const capabilityGroups: CapabilityGroup[] = [
   {
     title: 'Creator and Partner operations',
     items: [
-      'Partner programme design (selection, rules, benefits, audits)',
+      'Programme design and multilingual creator research',
       'Contracts and agency negotiation',
       'Twitch, Kick, YouTube and TikTok',
     ],
@@ -80,7 +79,7 @@ export const capabilityGroups: CapabilityGroup[] = [
   {
     title: 'AI and tools',
     items: [
-      'Workflow automation and AI tooling',
+      'Dashboard development and AI-assisted reporting',
       toolsLine,
     ],
   },
@@ -143,8 +142,8 @@ const defaultConfig: SiteConfig = {
   linkedinUrl: 'https://www.linkedin.com/in/danbennettuk',
   about_profile_image: 'assets/dan.jpg',
   aboutParagraphs: [
-    'I came into this work from technical support and from PUBG community roles. That included a 100k+ member Reddit community, tournaments, live broadcasts and player feedback for the game team.',
-    `${aiLine} ${aiMethod}`,
+    'Before joining KRAFTON, I hosted PUBG tournaments, built Discord bots in Python and brought player feedback to the game team.',
+    aiLine,
   ],
 };
 
@@ -170,7 +169,7 @@ export function getExperience(): Experience[] {
           dates: 'December 2020 to February 2024',
         },
       ],
-      description: 'At KRAFTON since December 2020, on creator partnerships for the PUBG Partner Program.',
+      description: 'I joined as the EMEA coordinator and went on to lead the Partner Program across PUBG West.',
       clusters: kraftonClusters.map((cluster) => ({
         title: cluster.title,
         bullets: cluster.ids.map((id) => kraftonBullets[id]),

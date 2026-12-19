@@ -115,7 +115,7 @@ function CreatorPdf() {
         <h2 id="pdf-experience-heading">Experience</h2>
         <KraftonBlock
           intro
-          ids={['scope', 'commercial', 'people', 'campaign', 'completion', 'regions', 'campaignPlans', 'migration', 'agents', 'dashboard', 'sentiment']}
+          ids={['scope', 'commercial', 'people', 'campaign', 'feedback', 'regions', 'campaignPlans', 'missions', 'agents', 'dashboard', 'sentiment']}
         />
       </section>
       <section aria-labelledby="pdf-earlier-heading">
@@ -142,7 +142,7 @@ function AiPdf() {
       <section aria-labelledby="pdf-ai-heading">
         <h2 id="pdf-ai-heading">AI and tools</h2>
         <ul>
-          {(['agents', 'dashboard', 'sentiment', 'playerReports'] as KraftonBulletId[]).map((id) => (
+          {(['dashboard', 'people', 'agents', 'sentiment'] as KraftonBulletId[]).map((id) => (
             <li key={id}>{kraftonBullets[id]}</li>
           ))}
         </ul>
@@ -151,7 +151,7 @@ function AiPdf() {
       </section>
       <section aria-labelledby="pdf-experience-heading">
         <h2 id="pdf-experience-heading">Experience</h2>
-        <KraftonBlock ids={['scope', 'commercial', 'campaign', 'campaignPlans', 'migration']} />
+        <KraftonBlock ids={['scope', 'commercial', 'campaign', 'campaignPlans', 'missions']} />
       </section>
       <section aria-labelledby="pdf-earlier-heading">
         <h2 id="pdf-earlier-heading">Earlier experience</h2>
@@ -172,7 +172,7 @@ function UsPdf() {
       <ProfileBlock paragraphs={[config.tagline]} />
       <section aria-labelledby="pdf-experience-heading">
         <h2 id="pdf-experience-heading">Experience</h2>
-        <KraftonBlock ids={['scope', 'commercial', 'campaign', 'campaignPlans', 'migration', 'agents', 'dashboard', 'sentiment', 'playerReports']} />
+        <KraftonBlock ids={['scope', 'commercial', 'campaign', 'campaignPlans', 'people', 'agents', 'dashboard', 'sentiment']} />
         <p>{usEarlierLine}</p>
         <p>{usCommunityLine}</p>
       </section>

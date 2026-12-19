@@ -64,7 +64,7 @@ function ExperienceItem({ experience }: { experience: Experience }) {
       )}
       {concurrentWith && <p className="mt-1 text-sm text-muted-foreground">Concurrent with {concurrentWith}</p>}
 
-      <div className="max-w-[68ch]">
+      <div className="max-w-[74ch]">
         <ReactMarkdown
           components={{
             p: ({ children }) => <p className="mt-3 leading-relaxed">{children}</p>,
@@ -78,7 +78,7 @@ function ExperienceItem({ experience }: { experience: Experience }) {
       </div>
 
       {clusters?.map((cluster) => (
-        <div key={cluster.title} className="mt-5 max-w-[68ch]">
+        <div key={cluster.title} className="mt-5 max-w-[74ch]">
           <h4 className="text-base font-semibold">{cluster.title}</h4>
           <ul className="mt-2 list-disc space-y-2 ps-5">
             {cluster.bullets.map((bullet) => (

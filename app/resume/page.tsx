@@ -35,7 +35,7 @@ function RoleLines({ company }: { company: string }) {
         <p className="text-sm tabular-nums text-muted-foreground sm:text-right">{role.dates}</p>
       </div>
       <p className="mt-1.5 font-medium text-accent">{role.job_title}</p>
-      <ul className="mt-2 max-w-[68ch] list-disc space-y-2 ps-5">
+      <ul className="mt-2 max-w-[74ch] list-disc space-y-2 ps-5">
         {lines.map((line) => <li key={line} className="leading-relaxed">{line}</li>)}
       </ul>
     </article>
@@ -47,7 +47,7 @@ export default function ResumePage() {
   const krafton = experienceByCompany('KRAFTON');
 
   return (
-    <main id="main-content" className="site mx-auto max-w-[50rem] px-4 pb-16 pt-4 md:px-6 md:pt-8">
+    <main id="main-content" className="site mx-auto max-w-[56rem] px-4 pb-16 pt-4 md:px-6 md:pt-8">
       <div className="header-tools">
         <ThemeToggle />
       </div>
@@ -66,13 +66,13 @@ export default function ResumePage() {
         <p className="mt-2 text-lg font-semibold leading-snug text-accent">{config.title}</p>
         <p className="mt-2 text-muted-foreground">{config.location}</p>
         <p className="mt-1 text-muted-foreground">{config.workRights}</p>
-        <p className="mt-5 max-w-[68ch] leading-relaxed">{config.tagline}</p>
-        <p className="mt-3 max-w-[68ch] leading-relaxed">{config.earlierWork}</p>
+        <p className="mt-5 max-w-[74ch] leading-relaxed">{config.tagline}</p>
+        <p className="mt-3 max-w-[74ch] leading-relaxed">{config.earlierWork}</p>
         <ContactList config={config} showPdf />
       </header>
 
       <Section id="resume-profile" headingId="resume-profile-heading" title="Profile">
-        <div className="max-w-[68ch] space-y-4">
+        <div className="max-w-[74ch] space-y-4">
           {config.aboutParagraphs.map((paragraph) => (
             <p key={paragraph} className="leading-relaxed">{paragraph}</p>
           ))}
@@ -106,9 +106,9 @@ export default function ResumePage() {
               ))}
             </ul>
           )}
-          <p className="mt-3 max-w-[68ch] leading-relaxed">{krafton.description}</p>
+          <p className="mt-3 max-w-[74ch] leading-relaxed">{krafton.description}</p>
           {krafton.clusters?.map((cluster) => (
-            <div key={cluster.title} className="mt-5 max-w-[68ch]">
+            <div key={cluster.title} className="mt-5 max-w-[74ch]">
               <h4 className="text-base font-semibold">{cluster.title}</h4>
               <ul className="mt-2 list-disc space-y-2 ps-5">
                 {cluster.bullets.map((bullet) => (
@@ -133,9 +133,9 @@ export default function ResumePage() {
       </Section>
 
       <Section id="resume-ai" headingId="resume-ai-heading" title="AI and tools">
-        <p className="max-w-[68ch] leading-relaxed">{aiLine}</p>
-        <p className="mt-3 max-w-[68ch] leading-relaxed">{aiMethod}</p>
-        <ul className="mt-5 max-w-[68ch] space-y-5">
+        <p className="max-w-[74ch] leading-relaxed">{aiLine}</p>
+        <p className="mt-3 max-w-[74ch] leading-relaxed">{aiMethod}</p>
+        <ul className="mt-5 max-w-[74ch] space-y-5">
           {publicRepos.map((repo) => (
             <li key={repo.url}>
               <a href={repo.url} className="font-semibold text-accent hover:underline">{repo.name}</a>

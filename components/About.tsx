@@ -8,7 +8,7 @@ interface AboutProps {
 export default function About({ config }: AboutProps) {
   return (
     <Section id="profile" headingId="profile-heading" title="Profile">
-      <div className="max-w-[68ch] space-y-4">
+      <div className="max-w-[74ch] space-y-4">
         {config.aboutParagraphs.map((paragraph) => (
           <p key={paragraph} className="text-[1.0625rem] leading-relaxed">{paragraph}</p>
         ))}

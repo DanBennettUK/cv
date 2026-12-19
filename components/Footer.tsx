@@ -13,7 +13,7 @@ export default function Footer({ config }: FooterProps) {
           <h2 id="contact-heading" className="text-[1.375rem] font-semibold leading-snug tracking-tight">
             Contact
           </h2>
-          <p className="mt-2 max-w-[68ch] text-muted-foreground">
+          <p className="mt-2 max-w-[74ch] text-muted-foreground">
             {config.location}. {config.workRights}
           </p>
           <p className="mt-6 text-sm text-muted-foreground">

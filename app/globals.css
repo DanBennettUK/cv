@@ -73,6 +73,41 @@ body {
   text-wrap: pretty;
 }
 
+@media screen {
+  .site {
+    --muted-foreground: #565661;
+    overflow-wrap: anywhere;
+  }
+
+  .dark .site {
+    --muted-foreground: #b6b6c1;
+  }
+
+  .site :is(section, footer) h2 {
+    border-inline-start: 3px solid var(--accent);
+    padding-inline-start: 0.65rem;
+  }
+
+.site li::marker {
+    color: var(--accent);
+  }
+
+  .site article .tabular-nums {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .site a {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 0.2em;
+  }
+
+  .site a:is(:hover, :focus-visible) {
+    text-decoration-color: currentColor;
+  }
+}
+
 ::selection {
   background: #dbeafe;
   color: #111827;

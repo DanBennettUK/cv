@@ -20,8 +20,8 @@ export default function AIAndSystems() {
       </Section>
 
       <Section id="ai-systems" headingId="ai-systems-heading" title="AI and tools">
-        <p className="max-w-[68ch] leading-relaxed">{aiMethod}</p>
-        <ul className="mt-5 max-w-[68ch] space-y-5">
+        <p className="max-w-[74ch] leading-relaxed">{aiMethod}</p>
+        <ul className="mt-5 max-w-[74ch] space-y-5">
           {publicRepos.map((repo) => (
             <li key={repo.url}>
               <a href={repo.url} className="font-semibold text-accent hover:underline">{repo.name}</a>

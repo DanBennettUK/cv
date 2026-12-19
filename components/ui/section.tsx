@@ -15,7 +15,7 @@ export default function Section({ id, headingId, title, intro, children }: Secti
         {title}
       </h2>
       {intro ? (
-        <p className="mt-2 max-w-[68ch] text-muted-foreground">{intro}</p>
+        <p className="mt-2 max-w-[74ch] text-muted-foreground">{intro}</p>
       ) : null}
       <div className={intro ? 'mt-6' : 'mt-5'}>{children}</div>
     </section>

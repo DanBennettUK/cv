@@ -54,9 +54,9 @@ export default function Header({ config }: HeaderProps) {
       </div>
 
       {config.tagline && (
-        <p className="mt-5 max-w-[68ch] leading-relaxed">{config.tagline}</p>
+        <p className="mt-5 max-w-[74ch] leading-relaxed">{config.tagline}</p>
       )}
-      <p className="mt-3 max-w-[68ch] leading-relaxed">{config.earlierWork}</p>
+      <p className="mt-3 max-w-[74ch] leading-relaxed">{config.earlierWork}</p>
 
       <ContactList config={config} showPdf />
 

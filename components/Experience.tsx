@@ -32,8 +32,11 @@ export default function ExperienceSection({ experiences }: ExperienceProps) {
 }
 
 function ExperienceItem({ experience }: { experience: Experience }) {
-  const { company, link, job_title, dates, concurrentWith, description, clusters } = experience;
+  const { company, link, job_title, dates, concurrentWith } = experience;
   const anchor = roleAnchor[company];
+  const detailedRoles = experience.titles?.some((role) => role.clusters?.length);
+  const description = detailedRoles ? '' : experience.description;
+  const clusters = detailedRoles ? undefined : experience.clusters;
 
   return (
     <article id={anchor} className="py-7 first:pt-2 last:pb-0">
@@ -51,14 +54,29 @@ function ExperienceItem({ experience }: { experience: Experience }) {
       </div>
 
       {experience.titles && experience.titles.length > 0 ? (
-        <ul className="mt-1.5 space-y-1">
+        <div className="mt-3 space-y-7">
           {experience.titles.map((item) => (
-            <li key={item.title} className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-              <span className="font-medium text-accent">{item.title}</span>
-              <span className="text-sm tabular-nums text-muted-foreground">{item.dates}</span>
-            </li>
+            <div key={item.title}>
+              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <h4 className="font-semibold text-accent">{item.title}</h4>
+                <span className="text-sm tabular-nums text-muted-foreground">{item.dates}</span>
+              </div>
+              <div className="max-w-[74ch]">
+                {item.summary && <p className="mt-2 leading-relaxed">{item.summary}</p>}
+                {item.clusters?.map((cluster) => (
+                  <div key={cluster.title} className="mt-5">
+                    <h5 className="text-base font-semibold">{cluster.title}</h5>
+                    <ul className="mt-2 list-disc space-y-2 ps-5">
+                      {cluster.bullets.map((bullet) => (
+                        <li key={bullet} className="leading-relaxed">{bullet}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
           ))}
-        </ul>
+        </div>
       ) : (
         <p className="mt-1.5 font-medium text-accent">{job_title}</p>
       )}

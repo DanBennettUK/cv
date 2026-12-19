@@ -115,7 +115,7 @@ function CreatorPdf() {
         <h2 id="pdf-experience-heading">Experience</h2>
         <KraftonBlock
           intro
-          ids={['scope', 'commercial', 'people', 'campaign', 'feedback', 'regions', 'campaignPlans', 'missions', 'agents', 'dashboard', 'sentiment']}
+          ids={['scope', 'partnerships', 'commercial', 'campaignPlans', 'regions', 'campaign', 'feedback', 'people', 'agents', 'dashboard', 'sentiment']}
         />
       </section>
       <section aria-labelledby="pdf-earlier-heading">
@@ -151,7 +151,7 @@ function AiPdf() {
       </section>
       <section aria-labelledby="pdf-experience-heading">
         <h2 id="pdf-experience-heading">Experience</h2>
-        <KraftonBlock ids={['scope', 'commercial', 'campaign', 'campaignPlans', 'missions']} />
+        <KraftonBlock ids={['scope', 'partnerships', 'commercial', 'campaign', 'campaignPlans', 'missions']} />
       </section>
       <section aria-labelledby="pdf-earlier-heading">
         <h2 id="pdf-earlier-heading">Earlier experience</h2>
@@ -172,7 +172,7 @@ function UsPdf() {
       <ProfileBlock paragraphs={[config.tagline]} />
       <section aria-labelledby="pdf-experience-heading">
         <h2 id="pdf-experience-heading">Experience</h2>
-        <KraftonBlock ids={['scope', 'commercial', 'campaign', 'campaignPlans', 'people', 'agents', 'dashboard', 'sentiment']} />
+        <KraftonBlock ids={['scope', 'partnerships', 'commercial', 'campaign', 'people', 'agents', 'dashboard', 'sentiment']} />
         <p>{usEarlierLine}</p>
         <p>{usCommunityLine}</p>
       </section>

@@ -8,7 +8,7 @@ import {
 
 export const headline = 'Creator partnerships and programme operations at KRAFTON';
 
-export const tagline = 'I run the PUBG Partner Program for PUBG West across EMEA, Türkiye, CIS and the Americas. I work directly with creators, lead campaigns for PC and console updates and build tools to track participation and feedback.';
+export const tagline = 'I lead the PUBG Partner Program across EMEA, Türkiye, CIS and the Americas. I work directly with creators, run campaigns for PC and console updates and build tools to track participation and feedback.';
 
 export const metaDescription = 'Dan Bennett leads creator campaigns and programme operations for PUBG West at KRAFTON, combining creator partnerships, audience research and automation.';
 
@@ -27,16 +27,17 @@ export const usEarlierLine = 'Earlier experience includes service desk work at A
 export const usCommunityLine = 'Community work includes leading a 100k+ member PUBG subreddit, plus EGX, SpecialEffect and NovaFM.';
 
 const kraftonBulletText = {
-  scope: 'Set programme priorities with headquarters and support creators across Twitch, Kick, YouTube and TikTok.',
+  scope: 'Agree programme priorities with headquarters and review creator activity each quarter.',
+  partnerships: 'Select and onboard creators, manage benefits and support Partners across Twitch, Kick, YouTube and TikTok.',
   commercial: 'Negotiate the scope of agency work and manage creator agreements.',
   people: 'Set priorities and reviewed releases for an analytics app built by an intern I mentored.',
-  campaign: 'Served as the PC campaign contact for creators learning to build custom game modes in PUBG.',
+  campaign: 'Helped PUBG creators build custom game modes and showcase them on livestreams and in short videos.',
   feedback: 'Used creator feedback on Rondo Triple Threat to recommend changes to future gameplay challenges.',
   regions: 'Coordinated multilingual launches with regional teams, agencies and creators.',
   campaignPlans: 'Plan paid campaigns from the initial brief through to performance review.',
   missions: 'Create campaign missions for streamers to showcase new game features.',
   agents: 'Automated campaign reporting and documentation with AI agents and human review.',
-  dashboard: 'Led development of the dashboard I now maintain for tracking creators and campaigns.',
+  dashboard: 'Replaced spreadsheets with a shared creator dashboard. Led its development and now maintain it.',
   sentiment: 'Combine multilingual surveys and participation data to recommend changes to creator support.',
 } as const;
 
@@ -45,23 +46,63 @@ export type KraftonBulletId = keyof typeof kraftonBulletText;
 export const kraftonBullets: Record<KraftonBulletId, string> = kraftonBulletText;
 
 const kraftonClusters: { title: string; ids: KraftonBulletId[] }[] = [
-  { title: 'Programme leadership', ids: ['scope', 'commercial', 'people'] },
-  { title: 'Creator campaigns', ids: ['campaign', 'feedback', 'regions'] },
-  { title: 'Research and automation', ids: ['dashboard', 'sentiment', 'agents'] },
+  { title: 'Programme leadership', ids: ['scope', 'partnerships', 'commercial'] },
+  { title: 'Creator campaigns', ids: ['campaignPlans', 'regions', 'campaign'] },
+  { title: 'Research and technical leadership', ids: ['dashboard', 'sentiment', 'people'] },
 ];
 
 export const impactHighlights: ImpactHighlight[] = [
   {
-    title: 'Creator education',
-    description: 'Helped creators take custom PUBG game modes from their first experiments to livestreams and short videos.',
+    title: 'Partner Program',
+    description: 'I run the PUBG Partner Program for PUBG West, from bringing creators on board to agreeing programme priorities with headquarters.',
   },
   {
-    title: 'Programme reporting',
-    description: 'Replaced spreadsheet tracking with one dashboard for creator activity and campaign participation.',
+    title: 'Campaigns',
+    description: 'I bring creators, agencies and regional teams together to launch PUBG updates on PC and console, then review what worked.',
   },
   {
-    title: 'Mentoring',
-    description: 'Guided an intern through the launch of an analytics app and an automated reporting assistant.',
+    title: 'Automation',
+    description: 'I replaced spreadsheet tracking with a shared dashboard and automated the first draft of our weekly creator feedback report.',
+  },
+];
+
+const kraftonDetails: Experience['clusters'] = [
+  {
+    title: 'Programme ownership',
+    bullets: [
+      'Set priorities with headquarters for EMEA, Türkiye, CIS, North America and Latin America. Bring regional feedback into decisions about programme rules and benefits.',
+      'Review creator activity each quarter and report progress against programme goals to leadership each month.',
+    ],
+  },
+  {
+    title: 'Creator partnerships',
+    bullets: [
+      'Select and onboard creators across Twitch, Kick, YouTube and TikTok. Manage agreements, explain benefits and help Partners resolve day-to-day issues.',
+      'Use multilingual surveys to understand why creators stay involved or lose interest, then recommend changes to communication, recognition and support.',
+    ],
+  },
+  {
+    title: 'Campaign management',
+    bullets: [
+      'Write paid campaign proposals for headquarters, negotiate the scope of agency work and coordinate delivery across languages and regions.',
+      'Helped creators learn PUBG’s custom game tools during the UGC Alpha, build custom game modes and show their audiences how to play them.',
+      'Check campaign submissions against the brief and review livestream and short-form video results with the team.',
+    ],
+  },
+  {
+    title: 'Data and insights',
+    bullets: [
+      'Compare viewership and participation data with weekly creator feedback to understand how Partners respond to game updates.',
+      'Used feedback from Rondo Triple Threat to recommend changes to the difficulty of future gameplay challenges.',
+    ],
+  },
+  {
+    title: 'Technology and leadership',
+    bullets: [
+      'Defined requirements, directed development and tested releases for the dashboard that replaced spreadsheet tracking. I now maintain it for the team.',
+      'Built an AI-assisted workflow that groups creator feedback and drafts a weekly report. I check the findings against the original comments before sharing them.',
+      'Mentored an intern who built an analytics app and reporting assistant. I set project priorities and reviewed the work before launch.',
+    ],
   },
 ];
 
@@ -143,7 +184,7 @@ const defaultConfig: SiteConfig = {
   about_profile_image: 'assets/dan.jpg',
   aboutParagraphs: [
     'Before joining KRAFTON, I hosted PUBG tournaments, built Discord bots in Python and brought player feedback to the game team.',
-    aiLine,
+    'At KRAFTON I combine that community experience with my technical background. When our team needed a better way to follow creator activity, I led the development of the dashboard we use today.',
   ],
 };
 
@@ -163,10 +204,13 @@ export function getExperience(): Experience[] {
         {
           title: 'Associate Creator Partnerships Manager, PUBG West',
           dates: 'February 2024 to present',
+          clusters: kraftonDetails,
+          summary: 'My remit grew from supporting EMEA streamers to running the PUBG West Partner Program and leading international campaigns.',
         },
         {
           title: 'Streamer Partnership Coordinator, EMEA',
           dates: 'December 2020 to February 2024',
+          summary: 'I worked directly with EMEA streamers on events and campaigns. For PUBG’s anniversary, I helped turn creator suggestions into playable game modes. I also tracked monthly viewership and helped new colleagues learn how we ran Partner events.',
         },
       ],
       description: 'I joined as the EMEA coordinator and went on to lead the Partner Program across PUBG West.',

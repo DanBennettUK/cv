@@ -14,6 +14,8 @@ export interface SiteConfig {
 }
 
 export interface RoleTitle {
+  summary?: string;
+  clusters?: Experience['clusters'];
   title: string;
   dates: string;
 }

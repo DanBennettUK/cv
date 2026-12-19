@@ -88,7 +88,7 @@ body {
     padding-inline-start: 0.65rem;
   }
 
-  .site article li::marker {
+.site li::marker {
     color: var(--accent);
   }
 

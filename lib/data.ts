@@ -32,7 +32,7 @@ const kraftonBulletText = {
   commercial: 'Negotiate the scope of agency work and manage creator agreements.',
   people: 'Set priorities and reviewed releases for an analytics app built by an intern I mentored.',
   campaign: 'Helped PUBG creators build custom game modes and showcase them on livestreams and in short videos.',
-  feedback: 'Used creator feedback on Rondo Triple Threat to recommend changes to future gameplay challenges.',
+  feedback: 'Used creator feedback from campaigns introducing new game features to recommend changes to the design and difficulty of future challenges.',
   regions: 'Coordinated multilingual launches with regional teams, agencies and creators.',
   campaignPlans: 'Plan paid campaigns from the initial brief through to performance review.',
   missions: 'Create campaign missions for streamers to showcase new game features.',
@@ -85,7 +85,7 @@ const kraftonDetails: Experience['clusters'] = [
     title: 'Campaign management',
     bullets: [
       'Write paid campaign proposals for headquarters, negotiate the scope of agency work and coordinate delivery across languages and regions.',
-      'Helped creators learn PUBG’s custom game tools during the UGC Alpha, build custom game modes and show their audiences how to play them.',
+      'Helped creators use new PUBG tools to build custom game modes and show their audiences how to play them.',
       'Check campaign submissions against the brief and review livestream and short-form video results with the team.',
     ],
   },
@@ -93,7 +93,7 @@ const kraftonDetails: Experience['clusters'] = [
     title: 'Data and insights',
     bullets: [
       'Compare viewership and participation data with weekly creator feedback to understand how Partners respond to game updates.',
-      'Used feedback from Rondo Triple Threat to recommend changes to the difficulty of future gameplay challenges.',
+      kraftonBullets.feedback,
     ],
   },
   {

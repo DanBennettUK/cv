@@ -55,7 +55,7 @@ const kraftonClusters: { title: string; ids: KraftonBulletId[] }[] = [
 export const impactHighlights: ImpactHighlight[] = [
   {
     title: 'Partner programme',
-    description: 'I run the KRAFTON Creator Network for PUBG West, from bringing creators on board to agreeing programme priorities with headquarters.',
+    description: 'I run the PUBG Partner Program for PUBG West, from bringing creators on board to agreeing programme priorities with headquarters.',
   },
   {
     title: 'Campaigns',

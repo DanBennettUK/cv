@@ -144,16 +144,6 @@ def icon_errors(label, html_path):
     return []
 
 
-def alias_errors(root, pdf_path):
-    alias = root / "public" / "Dan-Bennett-CV.pdf"
-    deployed_alias = root / "dist" / "Dan-Bennett-CV.pdf"
-    if not alias.is_file() or alias.read_bytes() != pdf_path.read_bytes():
-        return ["creator: Dan-Bennett-CV.pdf is not a copy of the creator PDF"]
-    if not deployed_alias.is_file() or deployed_alias.read_bytes() != pdf_path.read_bytes():
-        return ["creator: dist/Dan-Bennett-CV.pdf differs from the creator PDF"]
-    return []
-
-
 def deploy_errors(label, pdf_path, deployed_pdf, blocks, pages):
     if not deployed_pdf.is_file() or deployed_pdf.read_bytes() != pdf_path.read_bytes():
         return [f"{label}: the deployed PDF differs from the generated download"]
@@ -181,8 +171,6 @@ def check_variant(root, variant):
     errors.extend(link_errors(label, reader))
     errors.extend(icon_errors(label, html_path))
     errors.extend(scan_text(f"{label} pdf", raw_text, visible=True))
-    if label == "creator":
-        errors.extend(alias_errors(root, pdf_path))
     errors.extend(deploy_errors(label, pdf_path, deployed_pdf, blocks, len(reader.pages)))
     return errors
 

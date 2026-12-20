@@ -104,8 +104,13 @@ export default function ContactList({ config, showPdf = false, print = false }: 
 
   return (
     <>
+      {downloads.length > 0 && (
+        <div className="no-print mt-5 rounded-lg border border-border bg-muted px-4 py-3">
+          <p className="font-semibold">Download a two-page CV</p>
+          {webList(downloads, 'CV downloads')}
+        </div>
+      )}
       {webList(contacts, 'Contact')}
-      {downloads.length > 0 && webList(downloads, 'CV downloads')}
     </>
   );
 }

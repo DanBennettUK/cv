@@ -20,6 +20,7 @@ BUILT_PAGES = (
     "dist/pdf/creator/index.html",
     "dist/pdf/ai/index.html",
     "dist/pdf/us/index.html",
+    "dist/pdf/master/index.html",
 )
 
 SOURCE_PATTERNS = (

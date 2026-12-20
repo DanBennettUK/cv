@@ -8,9 +8,9 @@ import {
 
 export const headline = 'Associate Creator Partnerships Manager, PUBG West at KRAFTON';
 
-export const tagline = 'I manage a multi-region roster of several hundred creators across the Americas and EMEA on PC and console. I run campaigns in English, Russian, Turkish, Portuguese and Spanish.';
+export const tagline = 'I run the PUBG Partner Program for PUBG West across the Americas and EMEA. I lead dashboard development and build AI workflows for creator and campaign reporting.';
 
-export const metaDescription = 'Dan Bennett leads creator campaigns and programme operations for PUBG West at KRAFTON, combining creator partnerships, audience research and automation.';
+export const metaDescription = 'Dan Bennett runs the PUBG Partner Program for PUBG West and designs dashboards, internal tools and AI workflows for international creator campaigns.';
 
 export const aiLine = 'I automated the first draft of our weekly creator feedback report, freeing up time to investigate recurring concerns.';
 
@@ -52,10 +52,43 @@ const kraftonClusters: { title: string; ids: KraftonBulletId[] }[] = [
   { title: 'Research and review', ids: ['sentiment', 'agents'] },
 ];
 
+export const selectedWork = [
+  {
+    title: 'PUBG Partner Program',
+    paragraphs: [
+      'I run the programme for PUBG West across EMEA, Türkiye, CIS, North America and Latin America. I work with PC and console creators on Twitch, Kick, YouTube and TikTok.',
+      'A quarterly audit tells me how active Partners are. To understand why, I ask creators about their experience through multilingual surveys. I use that research to recommend changes to programme rules and benefits and agree priorities with headquarters.',
+    ],
+  },
+  {
+    title: 'Live Production & Flagship Events',
+    paragraphs: [
+      'For Partner Throwdown, the challenge was turning creator ideas into custom game modes we could play in a tournament. I worked on the 2021 and 2022 editions and designed and ran the March 2023 series.',
+      'I produced the 2022 and 2023 PUBG Awards broadcasts from start to finish, setting up cameras, audio and scenes and operating the live stream.',
+      'In April 2024 I managed creators and logistics on location in Los Angeles for the Erangel Classic (OG Erangel) promo trailer shoot, with Shroud on set.',
+    ],
+  },
+  {
+    title: 'Multi-Region Campaigns',
+    paragraphs: [
+      'When a game update launches, creators need a way to show their audiences what they can do with it. I coordinate agencies, creators and regional teams across English, Russian, Turkish, Portuguese and Spanish.',
+      'We turn the update into something players can try for themselves, from custom game modes to creator challenges that invite players to make and share their own content.',
+    ],
+  },
+  {
+    title: 'Analytics, Internal Dashboards & AI Workflows',
+    paragraphs: [
+      'In 2021 I designed a way to track creator challenges using the game API. In 2023 I wrote Python scripts to automate YouTube viewership and subscriber reporting.',
+      'In 2024 I used Tableau to study how creators played PUBG. The patterns in their gameplay helped me decide what to ask them in our research.',
+      'In 2026 I led development of the in-house programme dashboard that replaced spreadsheet tracking. I also built AI workflows for campaign reports and weekly creator feedback. I check drafts against the source material before approving them and mentor colleagues on the technical work.',
+    ],
+  },
+];
+
 export const impactHighlights: ImpactHighlight[] = [
   {
     title: 'Partner programme',
-    description: 'I run the KRAFTON Creator Network for PUBG West, from bringing creators on board to agreeing programme priorities with headquarters.',
+    description: 'I run the PUBG Partner Program for PUBG West, from bringing creators on board to agreeing programme priorities with headquarters.',
   },
   {
     title: 'Campaigns',
@@ -258,7 +291,10 @@ export function getExperience(): Experience[] {
       job_title: 'Volunteer Community Manager & Community Games Host',
       dates: '2018 to December 2020',
       summaryLines: redditLines,
-      description: redditLines.map((line) => `- ${line}`).join('\n'),
+      description: `I joined r/PUBATTLEGROUNDS as a player, became a moderator and went on to lead community operations for over 100,000 members across PC and console.
+
+- I passed player feedback to the game team and built Python Discord bots to help moderators.
+- I took Community Custom Games from monthly to weekly, organised tournaments, managed leaderboards, produced live streams and cast matches on Twitch.`,
     },
     {
       category: 'employment',
@@ -266,27 +302,32 @@ export function getExperience(): Experience[] {
       job_title: 'Service Desk Agent',
       dates: 'November 2019 to December 2020',
       summaryLines: aptLines,
-      description: aptLines.map((line) => `- ${line}`).join('\n'),
+      description: `I worked on a global service desk supporting membership software for organisations ranging from taxi firms to trade unions and charities. I covered three shifts, including nights, for customers in the UK, Australia and New Zealand.
+
+I investigated incidents, explained the cause in customer reports and looked at how we could prevent the same problem happening again.`,
     },
     {
       category: 'employment',
       company: 'PriorsVLE',
-      link: 'https://priorsvle.com',
       job_title: 'Director & VLE Technical Consultant',
       dates: '2017 to 2019',
       concurrentWith: 'HowToMoodle (2012 to 2018)',
       summaryLines: priorsLines,
-      description: priorsLines.map((line) => `- ${line}`).join('\n'),
+      description: `I co-founded PriorsVLE to provide Moodle hosting, development and support to schools, colleges and businesses. We built plugins, migrated sites and managed upgrades on our own and third-party hosting.
+
+I handled client relationships, invoicing and first-line support. I used LEAN principles to design internal systems for day-to-day work and coordinated follow-up with the technical team.`,
     },
     {
       category: 'employment',
       company: 'HowToMoodle',
-      link: 'https://howtomoodle.com',
       job_title: 'Support Technician',
       dates: '2012 to 2018',
       concurrentWith: 'PriorsVLE (2017 to 2019)',
       summaryLines: moodleLines,
-      description: moodleLines.map((line) => `- ${line}`).join('\n'),
+      description: `Over six years I supported Moodle and Totara customers in the UK and overseas. I scripted much of the site setup, planned migrations and upgrades with clients and provided 24/7 on-call hosting cover.
+
+- I managed CentOS servers running Apache, PHP, MySQL and MariaDB, monitored sites with Nagios and Icinga and kept clients updated during incidents.
+- I maintained Git repositories for the platform code, plugins and themes and documented changes to the hosting environment.`,
     },
     {
       category: 'employment',
@@ -294,12 +335,13 @@ export function getExperience(): Experience[] {
       job_title: 'Junior Technical Support',
       dates: '2008 to 2012',
       summaryLines: capitaLines,
-      description: capitaLines.map((line) => `- ${line}`).join('\n'),
+      description: `I joined i2Q Education, later Capita ITS, supporting schools and colleges using Moodle. Before each academic year I handled data rollovers in their customised environment.
+
+I worked with developers on quality assurance for OpenHive, writing test plans, automating browser tests with Selenium and running load tests.`,
     },
     {
       category: 'community',
       company: 'EGX & epic.LAN',
-      link: 'https://www.egx.net/egx/2019/watch-and-learn',
       job_title: 'Watch & Learn PUBG Professional',
       dates: '17 October to 20 October 2019',
       summaryLines: [

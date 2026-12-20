@@ -118,7 +118,8 @@ function EarlierExperience() {
   );
 }
 
-function CreatorPdf({ us = false }: { us?: boolean }) {
+function ProgrammePdf({ id }: { id: Exclude<PdfVariantId, 'ai'> }) {
+  const us = id === 'us';
   const config = getConfig();
   return (
     <PdfShell className={us ? 'pdf-us' : ''}>
@@ -126,14 +127,16 @@ function CreatorPdf({ us = false }: { us?: boolean }) {
       <section aria-labelledby="pdf-experience-heading">
         <h2 id="pdf-experience-heading">Experience</h2>
         <KraftonBlock
-          ids={['scope', 'partnerships', 'commercial', 'campaignPlans', 'campaign', 'feedback', 'shoot', 'awards', 'throwdown', 'tracking', 'dashboard', 'agents']}
+          ids={id === 'master'
+            ? ['scope', 'partnerships', 'sentiment', 'tracking', 'dashboard', 'agents', 'campaignPlans', 'campaign', 'shoot', 'awards']
+            : ['scope', 'partnerships', 'commercial', 'campaignPlans', 'campaign', 'feedback', 'shoot', 'awards', 'throwdown', 'tracking', 'dashboard', 'agents']}
         />
       </section>
       <section aria-labelledby="pdf-ai-heading">
         <h2 id="pdf-ai-heading">AI and tools</h2>
         <p>{aiLine}</p>
         <p>{toolsLine}.</p>
-        {us && <RepoList />}
+        {id !== 'creator' && <RepoList />}
       </section>
       <EarlierExperience />
     </PdfShell>
@@ -166,5 +169,5 @@ function AiPdf() {
 
 export default function PdfDocument({ id }: { id: PdfVariantId }) {
   if (id === 'ai') return <AiPdf />;
-  return <CreatorPdf us={id === 'us'} />;
+  return <ProgrammePdf id={id} />;
 }

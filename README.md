@@ -54,7 +54,7 @@ npm run build
 │   ├── Dan-Bennett-Creator-Partnerships.pdf
 │   ├── Dan-Bennett-AI-and-Ops.pdf
 │   ├── Dan-Bennett-CV-US.pdf
-│   └── Dan-Bennett-CV.pdf         # Alias of the creator PDF, kept for old links
+│   └── Dan-Bennett-CV.pdf         # Master CV covering both areas of work
 ├── scripts/
 │   ├── check-copy.py              # Copy rules for sources and visible text
 │   ├── check-pdf.py               # PDF page count and content checks
@@ -87,13 +87,13 @@ The three PDFs are printed from the same content, so a copy change in `lib/data.
 
 ## PDF generation
 
-Three shorter PDFs print from the same content: creator partnerships (2 pages), AI and ops (2 pages), and a US CV (2 pages). `/resume/` stays a shorter web view. After a content change, run:
+Four shorter PDFs print from the same content: creator partnerships (2 pages), AI and ops (2 pages), a US CV (2 pages) and the master CV (2 pages). `/resume/` stays a shorter web view. After a content change, run:
 
 ```bash
 npm run pdf
 ```
 
-This runs a production build, checks the copy, serves the static output locally, and prints each `/pdf/` page with Chromium. Set `CHROMIUM_BIN` if Chromium is not installed at a standard path. Python is found automatically (`python3`, `python`, then `py`, each probed with `--version`); `PYTHON_BIN` overrides that. The files land in `public/` and are copied into `dist/`. `Dan-Bennett-CV.pdf` is the same file as the creator PDF, kept so the previous public link still resolves.
+This runs a production build, checks the copy, serves the static output locally, and prints each `/pdf/` page with Chromium. Set `CHROMIUM_BIN` if Chromium is not installed at a standard path. Python is found automatically (`python3`, `python`, then `py`, each probed with `--version`); `PYTHON_BIN` overrides that. The files land in `public/` and are copied into `dist/`. `Dan-Bennett-CV.pdf` covers both areas of work at the existing download URL.
 
 Verify page counts and content after generation:
 

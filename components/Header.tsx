@@ -9,7 +9,7 @@ interface HeaderProps {
 
 const sections = [
   ['profile', 'Profile'],
-  ['impact', 'Current work'],
+  ['impact', 'Selected work'],
   ['experience', 'Experience'],
   ['skills', 'Skills'],
   ['ai-systems', 'AI and tools'],
@@ -53,10 +53,16 @@ export default function Header({ config }: HeaderProps) {
         )}
       </div>
 
-      {config.tagline && (
-        <p className="mt-5 max-w-[74ch] leading-relaxed">{config.tagline}</p>
-      )}
-      <p className="mt-3 max-w-[74ch] leading-relaxed">{config.earlierWork}</p>
+      <div className="mt-6 grid gap-5 md:grid-cols-2 md:gap-8">
+        <div>
+          <h2 className="font-semibold">Creator Partnerships &amp; Programme Ops</h2>
+          <p className="mt-2">I run the PUBG Partner Program for PUBG West. I work with creators across the Americas and EMEA on campaigns, tournaments and live broadcasts.</p>
+        </div>
+        <div>
+          <h2 className="font-semibold">Analytics, Internal Tooling &amp; AI Workflows</h2>
+          <p className="mt-2">I look for the parts of our work that slow us down. I design dashboards and AI workflows, lead their development and use them day to day to track activity and review creator feedback.</p>
+        </div>
+      </div>
 
       <ContactList config={config} showPdf />
 

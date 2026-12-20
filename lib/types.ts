@@ -14,6 +14,8 @@ export interface SiteConfig {
 }
 
 export interface RoleTitle {
+  summary?: string;
+  clusters?: Experience['clusters'];
   title: string;
   dates: string;
 }
@@ -29,7 +31,6 @@ export interface Experience {
   titles?: RoleTitle[];
   clusters?: { title: string; bullets: string[] }[];
   summaryLines?: string[];
-  detailLines?: string[];
 }
 
 export interface ImpactHighlight {

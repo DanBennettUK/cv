@@ -87,7 +87,7 @@ The three PDFs are printed from the same content, so a copy change in `lib/data.
 
 ## PDF generation
 
-Three shorter PDFs print from the same content: creator partnerships (2 pages), AI and ops (2 pages), and a US one-page CV. `/resume/` stays a shorter web view. After a content change, run:
+Three shorter PDFs print from the same content: creator partnerships (2 pages), AI and ops (2 pages), and a US CV (2 pages). `/resume/` stays a shorter web view. After a content change, run:
 
 ```bash
 npm run pdf

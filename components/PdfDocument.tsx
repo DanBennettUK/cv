@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import ContactList from '@/components/ContactList';
 import {
   aiLine,
-  aiMethod,
   communityOrder,
   earlierEmploymentOrder,
   experienceByCompany,
@@ -10,8 +9,6 @@ import {
   kraftonBullets,
   publicRepos,
   toolsLine,
-  usCommunityLine,
-  usEarlierLine,
   type KraftonBulletId,
 } from '@/lib/data';
 import type { PdfVariantId } from '@/lib/pdf-variants';
@@ -43,7 +40,7 @@ function ProfileBlock({ paragraphs }: { paragraphs: string[] }) {
   );
 }
 
-function KraftonBlock({ ids, intro = false }: { ids: KraftonBulletId[]; intro?: boolean }) {
+function KraftonBlock({ ids }: { ids: KraftonBulletId[] }) {
   const role = experienceByCompany('KRAFTON');
   return (
     <article className="role">
@@ -61,7 +58,7 @@ function KraftonBlock({ ids, intro = false }: { ids: KraftonBulletId[]; intro?: 
           ))}
         </ul>
       )}
-      {intro && <p>{role.description}</p>}
+      <p>{role.description}</p>
       <ul>
         {ids.map((id) => <li key={id}>{kraftonBullets[id]}</li>)}
       </ul>
@@ -69,12 +66,12 @@ function KraftonBlock({ ids, intro = false }: { ids: KraftonBulletId[]; intro?: 
   );
 }
 
-function SummaryRoles({ companies, detailedCompany }: { companies: string[]; detailedCompany?: string }) {
+function SummaryRoles({ companies }: { companies: string[] }) {
   return (
     <>
       {companies.map((company) => {
         const role = experienceByCompany(company);
-        const lines = company === detailedCompany ? (role.detailLines ?? role.summaryLines ?? []) : (role.summaryLines ?? []);
+        const lines = role.summaryLines ?? [];
         return (
           <article key={company} className="role">
             <div className="role-top">
@@ -106,18 +103,9 @@ function RepoList() {
   );
 }
 
-function CreatorPdf() {
-  const config = getConfig();
+function EarlierExperience() {
   return (
-    <PdfShell>
-      <ProfileBlock paragraphs={[config.tagline]} />
-      <section aria-labelledby="pdf-experience-heading">
-        <h2 id="pdf-experience-heading">Experience</h2>
-        <KraftonBlock
-          intro
-          ids={['scope', 'commercial', 'people', 'campaign', 'completion', 'regions', 'campaignPlans', 'migration', 'agents', 'dashboard', 'sentiment']}
-        />
-      </section>
+    <>
       <section aria-labelledby="pdf-earlier-heading">
         <h2 id="pdf-earlier-heading">Earlier experience</h2>
         <SummaryRoles companies={earlierEmploymentOrder} />
@@ -126,10 +114,28 @@ function CreatorPdf() {
         <h2 id="pdf-community-heading">Community and volunteering</h2>
         <SummaryRoles companies={communityOrder} />
       </section>
+    </>
+  );
+}
+
+function CreatorPdf({ us = false }: { us?: boolean }) {
+  const config = getConfig();
+  return (
+    <PdfShell className={us ? 'pdf-us' : ''}>
+      <ProfileBlock paragraphs={[config.tagline]} />
+      <section aria-labelledby="pdf-experience-heading">
+        <h2 id="pdf-experience-heading">Experience</h2>
+        <KraftonBlock
+          ids={['scope', 'partnerships', 'commercial', 'campaignPlans', 'campaign', 'feedback', 'shoot', 'awards', 'throwdown', 'tracking', 'dashboard', 'agents']}
+        />
+      </section>
       <section aria-labelledby="pdf-ai-heading">
         <h2 id="pdf-ai-heading">AI and tools</h2>
         <p>{aiLine}</p>
+        <p>{toolsLine}.</p>
+        {us && <RepoList />}
       </section>
+      <EarlierExperience />
     </PdfShell>
   );
 }
@@ -137,12 +143,12 @@ function CreatorPdf() {
 function AiPdf() {
   const config = getConfig();
   return (
-    <PdfShell className="pdf-ai">
-      <ProfileBlock paragraphs={[config.tagline, aiMethod]} />
+    <PdfShell>
+      <ProfileBlock paragraphs={[config.tagline]} />
       <section aria-labelledby="pdf-ai-heading">
         <h2 id="pdf-ai-heading">AI and tools</h2>
         <ul>
-          {(['agents', 'dashboard', 'sentiment', 'playerReports'] as KraftonBulletId[]).map((id) => (
+          {(['tracking', 'dashboard', 'agents', 'sentiment'] as KraftonBulletId[]).map((id) => (
             <li key={id}>{kraftonBullets[id]}</li>
           ))}
         </ul>
@@ -151,43 +157,14 @@ function AiPdf() {
       </section>
       <section aria-labelledby="pdf-experience-heading">
         <h2 id="pdf-experience-heading">Experience</h2>
-        <KraftonBlock ids={['scope', 'commercial', 'campaign', 'campaignPlans', 'migration']} />
+        <KraftonBlock ids={['scope', 'partnerships', 'campaign', 'shoot', 'awards', 'throwdown']} />
       </section>
-      <section aria-labelledby="pdf-earlier-heading">
-        <h2 id="pdf-earlier-heading">Earlier experience</h2>
-        <SummaryRoles companies={earlierEmploymentOrder} detailedCompany="HowToMoodle" />
-      </section>
-      <section aria-labelledby="pdf-community-heading">
-        <h2 id="pdf-community-heading">Community and volunteering</h2>
-        <SummaryRoles companies={communityOrder} />
-      </section>
-    </PdfShell>
-  );
-}
-
-function UsPdf() {
-  const config = getConfig();
-  return (
-    <PdfShell className="pdf-us">
-      <ProfileBlock paragraphs={[config.tagline]} />
-      <section aria-labelledby="pdf-experience-heading">
-        <h2 id="pdf-experience-heading">Experience</h2>
-        <KraftonBlock ids={['scope', 'commercial', 'campaign', 'campaignPlans', 'migration', 'agents', 'dashboard', 'sentiment', 'playerReports']} />
-        <p>{usEarlierLine}</p>
-        <p>{usCommunityLine}</p>
-      </section>
-      <section aria-labelledby="pdf-ai-heading">
-        <h2 id="pdf-ai-heading">AI and tools</h2>
-        <p>{`${aiLine} ${aiMethod}`}</p>
-        <p>{toolsLine}.</p>
-        <RepoList />
-      </section>
+      <EarlierExperience />
     </PdfShell>
   );
 }
 
 export default function PdfDocument({ id }: { id: PdfVariantId }) {
-  if (id === 'creator') return <CreatorPdf />;
   if (id === 'ai') return <AiPdf />;
-  return <UsPdf />;
+  return <CreatorPdf us={id === 'us'} />;
 }

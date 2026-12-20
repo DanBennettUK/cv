@@ -31,7 +31,6 @@ export interface Experience {
   titles?: RoleTitle[];
   clusters?: { title: string; bullets: string[] }[];
   summaryLines?: string[];
-  detailLines?: string[];
 }
 
 export interface ImpactHighlight {

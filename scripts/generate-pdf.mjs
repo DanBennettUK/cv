@@ -50,7 +50,7 @@ function sleep(ms) {
 async function waitFor(url) {
   for (let attempt = 0; attempt < 30; attempt += 1) {
     try {
-      const response = await fetch(url);
+      const response = await fetch(url, { method: 'HEAD' });
       if (response.ok) return;
     } catch {
       // The server may still be starting.
